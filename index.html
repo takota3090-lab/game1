@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, shrink-to-fit=no">
     <title>لغز الأرقام | تصميم سعود</title>
-    <!-- خطوط عربية فاخرة جديدة -->
+    <!-- خطوط عربية فاخرة -->
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Changa:wght@300;400;500;600;700;800&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
@@ -31,191 +31,218 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* حاوية رئيسية جديدة - تصميم زجاجي فاخر */
+        /* حاوية رئيسية - بدون تمرير */
         .game-container {
-            max-width: 540px;
+            max-width: 580px;
             width: 100%;
-            height: auto;
+            height: 96vh;
             max-height: 96vh;
-            background: rgba(20, 45, 45, 0.55);
+            background: rgba(20, 45, 45, 0.6);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border-radius: 68px;
             border: 1px solid rgba(255, 215, 150, 0.4);
             box-shadow: 0 35px 55px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 235, 180, 0.2);
-            padding: 22px 18px 26px;
+            padding: 20px 18px 22px;
             transition: all 0.2s ease;
             touch-action: manipulation;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* محتوى قابل للتمرير داخليًا ولكن بشكل خفي - استخدام كامل المساحة */
+        .scrollable-content {
+            flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
             scrollbar-width: thin;
             scrollbar-color: #c9b16b #2e4a4a;
+            padding: 0 2px;
+            display: flex;
+            flex-direction: column;
         }
         
-        .game-container::-webkit-scrollbar {
+        .scrollable-content::-webkit-scrollbar {
             width: 4px;
         }
         
-        .game-container::-webkit-scrollbar-track {
+        .scrollable-content::-webkit-scrollbar-track {
             background: #2e4a4a;
             border-radius: 10px;
         }
         
-        .game-container::-webkit-scrollbar-thumb {
+        .scrollable-content::-webkit-scrollbar-thumb {
             background: #c9b16b;
             border-radius: 10px;
         }
 
-        /* الهيدر الجديد */
+        /* الهيدر */
         .premium-header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .game-title {
-            font-size: 2.1rem;
+            font-size: 1.9rem;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', sans-serif;
             background: linear-gradient(135deg, #f9e0a0, #e8c97a, #d4ae5a);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             letter-spacing: -1px;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
         }
 
         .designer-name {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-family: 'Reem Kufi', 'Almarai', sans-serif;
             color: #e8c97a;
-            letter-spacing: 0.5px;
             border-top: 1px solid rgba(233, 190, 100, 0.5);
             display: inline-block;
-            padding-top: 6px;
-            font-weight: 500;
+            padding-top: 4px;
         }
 
-        /* بطاقات أنيقة */
+        /* بطاقات أنيقة - مدمجة أكثر */
         .card {
-            background: linear-gradient(115deg, rgba(30, 55, 55, 0.75), rgba(20, 45, 45, 0.85));
-            border-radius: 48px;
-            padding: 18px 20px;
-            margin: 12px 0;
-            border: 1px solid rgba(233, 190, 100, 0.35);
-            backdrop-filter: blur(4px);
+            background: linear-gradient(115deg, rgba(30, 55, 55, 0.8), rgba(20, 45, 45, 0.9));
+            border-radius: 40px;
+            padding: 12px 16px;
+            margin: 6px 0;
+            border: 1px solid rgba(233, 190, 100, 0.4);
         }
 
         .section-title {
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             font-weight: 700;
             font-family: 'Changa', 'Almarai', sans-serif;
             color: #f5da9e;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             border-right: 3px solid #f5da9e;
-            padding-right: 14px;
+            padding-right: 12px;
         }
 
         .intro-text {
             color: #e6f0e6;
-            line-height: 1.75;
-            font-size: 0.92rem;
+            line-height: 1.5;
+            font-size: 0.85rem;
             font-family: 'Almarai', sans-serif;
-            font-weight: 400;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .stages-list {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            margin: 14px 0;
+        /* اختيار المراحل - كبير وواضح */
+        .stages-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 12px 0 8px 0;
         }
 
-        .stage-item {
-            background: rgba(15, 35, 35, 0.7);
-            border-radius: 60px;
-            padding: 9px 18px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid rgba(233, 190, 100, 0.45);
-            transition: all 0.2s;
+        .stage-card {
+            background: linear-gradient(135deg, rgba(15, 40, 40, 0.9), rgba(10, 30, 30, 0.95));
+            border-radius: 48px;
+            padding: 18px 8px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid rgba(233, 190, 100, 0.6);
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+            backdrop-filter: blur(4px);
         }
         
-        .stage-item:hover {
+        .stage-card:hover {
+            transform: scale(1.02);
             border-color: #f5da9e;
-            background: rgba(233, 190, 100, 0.1);
         }
-
-        .stage-name {
-            font-weight: 700;
-            font-family: 'Almarai', 'Changa', sans-serif;
-            color: #f8f0da;
-            font-size: 0.92rem;
+        
+        .stage-card.selected {
+            background: linear-gradient(135deg, #d9b35e, #c49f48);
+            border-color: #ffeaac;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
-
-        .stage-tries {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 4px 14px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-family: 'Reem Kufi', monospace;
-            font-weight: 700;
+        
+        .stage-card.selected .stage-card-name {
+            color: #1a2f2f;
+            text-shadow: none;
+        }
+        
+        .stage-card.selected .stage-card-tries {
+            background: rgba(0, 0, 0, 0.25);
+            color: #1a2f2f;
+            border-color: #1a2f2f;
+        }
+        
+        .stage-card-name {
+            font-weight: 800;
+            font-family: 'Changa', sans-serif;
             color: #f5da9e;
-            border: 1px solid rgba(233, 190, 100, 0.6);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        
+        .stage-card-tries {
+            font-size: 0.9rem;
+            font-family: 'Reem Kufi', monospace;
+            color: #e8c97a;
+            background: rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(233, 190, 100, 0.5);
+            font-weight: 700;
         }
 
         .highlight {
             color: #f5da9e;
             font-weight: 800;
-            text-shadow: 0 0 4px rgba(245, 218, 158, 0.5);
         }
 
         .start-btn {
             background: linear-gradient(125deg, #d9b35e, #c49f48);
             border: none;
-            padding: 15px 24px;
-            font-size: 1.3rem;
+            padding: 14px 20px;
+            font-size: 1.25rem;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', sans-serif;
             border-radius: 80px;
             color: #1a2f2f;
             cursor: pointer;
             transition: all 0.2s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
             width: 100%;
             margin-top: 12px;
-            letter-spacing: 0.5px;
+            margin-bottom: 4px;
             touch-action: manipulation;
         }
 
         .start-btn:active {
             transform: scale(0.97);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
         /* منطقة اللعب */
         .stage-badge {
-            background: rgba(0, 0, 0, 0.45);
-            padding: 6px 18px;
-            border-radius: 60px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 16px;
+            border-radius: 50px;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', sans-serif;
             font-size: 0.9rem;
             color: #f5da9e;
             display: inline-block;
             border: 1px solid rgba(233, 190, 100, 0.6);
-            backdrop-filter: blur(4px);
         }
 
         .tries-box {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 6px 16px;
-            border-radius: 60px;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 6px 14px;
+            border-radius: 50px;
             font-size: 0.9rem;
             font-weight: 700;
             font-family: 'Almarai', sans-serif;
@@ -231,12 +258,11 @@
 
         .secret-area {
             background: linear-gradient(145deg, #1c3a3a, #0e2a2a);
-            border-radius: 60px;
-            padding: 20px;
+            border-radius: 56px;
+            padding: 16px;
             text-align: center;
             border: 1px solid rgba(233, 190, 100, 0.6);
-            margin: 12px 0;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 8px 20px rgba(0,0,0,0.2);
+            margin: 8px 0;
         }
 
         .guess-range {
@@ -244,26 +270,23 @@
             font-weight: 600;
             font-size: 0.85rem;
             color: #e8c97a;
-            letter-spacing: 1px;
-            text-transform: uppercase;
         }
 
         .secret-placeholder {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 800;
             font-family: 'Changa', monospace;
             color: #fcf0cf;
-            margin: 10px 0;
+            margin: 8px 0;
             letter-spacing: 8px;
-            text-shadow: 0 0 10px rgba(245, 218, 158, 0.4);
         }
 
         .guess-input {
             background: #1f3e3e;
             border: 2px solid #d9b35e;
-            border-radius: 80px;
-            padding: 14px 20px;
-            font-size: 1.5rem;
+            border-radius: 60px;
+            padding: 14px 18px;
+            font-size: 1.4rem;
             text-align: center;
             font-weight: 700;
             font-family: 'Reem Kufi', monospace;
@@ -271,13 +294,11 @@
             outline: none;
             width: 100%;
             touch-action: manipulation;
-            transition: all 0.2s;
         }
 
         .guess-input:focus {
             border-color: #f5da9e;
             box-shadow: 0 0 0 3px rgba(217, 179, 94, 0.3);
-            background: #2a4a4a;
         }
 
         .guess-input::-webkit-outer-spin-button,
@@ -294,17 +315,15 @@
             background: linear-gradient(115deg, #d9b35e, #c49f48);
             border: none;
             padding: 14px;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', sans-serif;
-            border-radius: 80px;
+            border-radius: 60px;
             color: #1a2f2f;
             cursor: pointer;
             width: 100%;
             transition: all 0.2s ease;
-            touch-action: manipulation;
-            margin-top: 12px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+            margin-top: 8px;
         }
 
         .guess-btn:active {
@@ -314,7 +333,7 @@
         .feedback-message {
             background: rgba(0, 0, 0, 0.5);
             border-radius: 50px;
-            padding: 12px 18px;
+            padding: 12px 14px;
             text-align: center;
             font-size: 0.9rem;
             font-weight: 600;
@@ -322,46 +341,49 @@
             color: #f0f0e0;
             border-right: 4px solid #f5da9e;
             word-break: break-word;
-            margin: 12px 0;
+            margin: 10px 0;
         }
 
         .action-btn {
-            background: rgba(30, 55, 55, 0.8);
+            background: rgba(30, 55, 55, 0.85);
             border: 1px solid #d9b35e;
             padding: 11px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             font-family: 'Almarai', 'Changa', sans-serif;
-            border-radius: 60px;
+            border-radius: 50px;
             color: #f5da9e;
             cursor: pointer;
             width: 100%;
-            margin-top: 8px;
+            margin-top: 6px;
             transition: all 0.2s;
             touch-action: manipulation;
         }
 
         .action-btn:active {
             background: rgba(217, 179, 94, 0.2);
-            transform: scale(0.98);
         }
 
         .end-screen {
             text-align: center;
             padding: 20px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 280px;
         }
 
         .trophy-icon {
-            font-size: 4.5rem;
-            filter: drop-shadow(0 6px 18px rgba(217, 179, 94, 0.6));
-            margin: 12px;
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 15px rgba(217, 179, 94, 0.6));
+            margin: 8px;
         }
 
         .final-message {
-            font-size: 1.65rem;
+            font-size: 1.4rem;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', serif;
-            margin: 18px 0;
+            margin: 12px 0;
             background: linear-gradient(125deg, #f5da9e, #e8c97a);
             -webkit-background-clip: text;
             background-clip: text;
@@ -371,21 +393,15 @@
         .restart-btn {
             background: linear-gradient(115deg, #d9b35e, #c49f48);
             border: none;
-            margin-top: 18px;
-            padding: 14px 24px;
-            font-size: 1.2rem;
+            margin-top: 12px;
+            padding: 14px 20px;
+            font-size: 1.1rem;
             font-weight: 800;
             font-family: 'Changa', 'Almarai', sans-serif;
-            border-radius: 80px;
+            border-radius: 60px;
             cursor: pointer;
             width: 95%;
             color: #1a2f2f;
-            touch-action: manipulation;
-            transition: all 0.2s;
-        }
-
-        .restart-btn:active {
-            transform: scale(0.97);
         }
 
         .back-home-btn {
@@ -395,25 +411,20 @@
             font-size: 0.9rem;
             font-weight: 600;
             font-family: 'Almarai', sans-serif;
-            border-radius: 60px;
+            border-radius: 50px;
             color: #f5da9e;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 10px;
             width: 100%;
-            transition: all 0.2s;
-            touch-action: manipulation;
-        }
-
-        .back-home-btn:active {
-            background: rgba(217, 179, 94, 0.15);
         }
 
         footer {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             font-family: 'Reem Kufi', sans-serif;
             text-align: center;
-            margin-top: 18px;
+            margin-top: 8px;
             color: #9cb5a5;
+            flex-shrink: 0;
         }
 
         .disabled-btn {
@@ -426,44 +437,40 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         /* زر الصوت */
         .sound-toggle {
             position: fixed;
-            bottom: 18px;
-            left: 18px;
-            background: rgba(20, 45, 45, 0.85);
+            bottom: 12px;
+            left: 12px;
+            background: rgba(20, 45, 45, 0.9);
             backdrop-filter: blur(12px);
             border: 1px solid #d9b35e;
-            border-radius: 60px;
-            padding: 8px 16px;
+            border-radius: 50px;
+            padding: 7px 14px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
             z-index: 1000;
             font-family: 'Almarai', sans-serif;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: #f5da9e;
-            transition: all 0.2s;
-            touch-action: manipulation;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
         }
         
         .sound-toggle:active {
             transform: scale(0.95);
-            background: rgba(217, 179, 94, 0.2);
         }
 
         @keyframes shake {
             0% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
             100% { transform: translateX(0); }
         }
         
@@ -472,43 +479,42 @@
         }
 
         input::placeholder {
-            font-family: 'Almarai', sans-serif;
-            font-weight: 400;
             color: #9cb5a5;
             font-size: 0.9rem;
         }
 
-        button, .guess-btn, .action-btn, .start-btn, .restart-btn, .back-home-btn {
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
         @media (max-width: 480px) {
             .game-container {
-                padding: 16px 14px 20px;
-                border-radius: 56px;
+                padding: 14px 12px 16px;
+                border-radius: 48px;
             }
             .game-title {
-                font-size: 1.7rem;
-            }
-            .card {
-                padding: 14px 16px;
+                font-size: 1.6rem;
             }
             .secret-placeholder {
-                font-size: 2.3rem;
+                font-size: 2.2rem;
                 letter-spacing: 5px;
             }
-            .guess-input {
-                font-size: 1.3rem;
-                padding: 12px 16px;
+            .stage-card {
+                padding: 14px 6px;
+                border-radius: 40px;
             }
-            .guess-btn {
-                font-size: 1.2rem;
-                padding: 12px;
+            .stage-card-name {
+                font-size: 1.1rem;
+            }
+            .stage-card-tries {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+            }
+            .stages-selector {
+                gap: 10px;
             }
         }
         
-        @media (max-width: 380px) {
+        @media (max-width: 400px) {
+            .stage-card-name {
+                font-size: 1rem;
+            }
             .secret-placeholder {
                 font-size: 1.9rem;
                 letter-spacing: 4px;
@@ -517,7 +523,16 @@
     </style>
 </head>
 <body>
-<div class="game-container" id="gameRoot"></div>
+<div class="game-container" id="gameRoot">
+    <div class="premium-header">
+        <div class="game-title">🔢 لغز الأرقام 🔢</div>
+        <div class="designer-name">من المصمم <span style="color:#f5da9e;">سعود</span></div>
+    </div>
+    <div class="scrollable-content" id="scrollContent">
+        <!-- سيتم تعبئة المحتوى ديناميكياً -->
+    </div>
+    <footer>⚜️ تحدي الأذكياء | 4 مراحل ⚜️</footer>
+</div>
 <div class="sound-toggle" id="soundToggle">
     <span>🔊</span>
     <span>مؤثرات</span>
@@ -633,18 +648,27 @@
         }
     };
     
-    // ==================== مراحل اللعبة ====================
+    // ==================== 4 مراحل فقط ====================
     const STAGES = [
-        { maxTries: 10, name: "المرحلة الأولى" },
-        { maxTries: 8,  name: "المرحلة الثانية" },
-        { maxTries: 6,  name: "المرحلة الثالثة" },
-        { maxTries: 4,  name: "المرحلة الرابعة" },
-        { maxTries: 3,  name: "المرحلة الخامسة" }
+        { maxTries: 10, name: "المرحلة الأولى", shortName: "1" },
+        { maxTries: 8,  name: "المرحلة الثانية", shortName: "2" },
+        { maxTries: 6,  name: "المرحلة الثالثة", shortName: "3" },
+        { maxTries: 4,  name: "المرحلة الرابعة", shortName: "4" }
     ];
     
-    let currentStage = 0, secretNum = null, triesLeft = 0;
-    let gameActive = true, stageCompleted = false, gameOver = false, finalWin = false, onHome = true;
+    // حالة اللعبة
+    let currentStage = 0;
+    let secretNumber = null;
+    let triesRemaining = 0;
+    let gameActive = true;
+    let stageCompleted = false;
+    let gameOver = false;
+    let finalWin = false;
+    let onHome = true;
+    let selectedStageIndex = 0;
+    
     const root = document.getElementById('gameRoot');
+    const scrollContent = document.getElementById('scrollContent');
     const soundBtn = document.getElementById('soundToggle');
     
     soundBtn.onclick = () => {
@@ -663,21 +687,21 @@
     
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     
-    const initStage = (idx) => {
-        if (idx >= STAGES.length) { gameOver = true; finalWin = true; return; }
-        triesLeft = STAGES[idx].maxTries;
-        secretNum = rand(1, 100);
+    const initStage = (stageIdx) => {
+        if (stageIdx >= STAGES.length) { gameOver = true; finalWin = true; return; }
+        triesRemaining = STAGES[stageIdx].maxTries;
+        secretNumber = rand(1, 100);
         gameActive = true;
         stageCompleted = false;
     };
     
-    const resetGame = () => {
-        currentStage = 0;
+    const startSelectedStage = () => {
+        onHome = false;
+        currentStage = selectedStageIndex;
         gameOver = false;
         finalWin = false;
         stageCompleted = false;
-        onHome = false;
-        initStage(0);
+        initStage(currentStage);
         renderGame();
         playSound('click');
     };
@@ -688,9 +712,10 @@
         playSound('click');
     };
     
-    const startGame = () => {
-        onHome = false;
-        resetGame();
+    const resetAndGoHome = () => {
+        onHome = true;
+        renderHome();
+        playSound('click');
     };
     
     const nextStage = () => {
@@ -725,37 +750,37 @@
             return;
         }
         
-        triesLeft--;
+        triesRemaining--;
         let msg = "";
         
-        if (guess === secretNum) {
+        if (guess === secretNumber) {
             stageCompleted = true;
             gameActive = false;
-            msg = `🎉✨ رائع! الرقم السري ${secretNum}. اجتزت ${STAGES[currentStage].name}! ✨🎉`;
+            msg = `🎉✨ رائع! الرقم السري ${secretNumber}. اجتزت ${STAGES[currentStage].name}! ✨🎉`;
             playSound('correct');
             playSound('stageComplete');
             if (currentStage === STAGES.length - 1) {
                 gameOver = true;
                 finalWin = true;
                 playSound('gameWin');
-                renderEnd(true);
+                renderEnd(true, secretNumber);
                 return;
             } else {
                 renderGame(msg, true);
                 return;
             }
-        } else if (triesLeft === 0) {
+        } else if (triesRemaining === 0) {
             gameActive = false;
             stageCompleted = false;
             gameOver = true;
             finalWin = false;
-            msg = `💔 انتهت المحاولات! الرقم السري كان ${secretNum}.`;
+            msg = `💔 انتهت المحاولات! الرقم الصحيح كان ${secretNumber}. 💔`;
             playSound('gameLose');
-            renderEnd(false);
+            renderEnd(false, secretNumber);
             return;
         } else {
-            const hint = guess > secretNum ? "🔻 أصغر من" : "🔺 أكبر من";
-            msg = `${hint} ${guess}. تبقى ${triesLeft} محاولات.`;
+            const hint = guess > secretNumber ? "🔻 الرقم المطلوب أصغر من" : "🔺 الرقم المطلوب أكبر من";
+            msg = `${hint} ${guess}. تبقى ${triesRemaining} محاولات.`;
             playSound('wrong');
             shakeElement();
         }
@@ -763,10 +788,10 @@
     };
     
     function renderGame(customMsg = null, justCompleted = false) {
-        if (gameOver) { renderEnd(finalWin); return; }
+        if (gameOver) { renderEnd(finalWin, secretNumber); return; }
         const stage = STAGES[currentStage];
         const stageNum = currentStage + 1;
-        let feedback = customMsg || (stageCompleted ? `✅ أكملت ${stage.name}. انتقل للمرحلة التالية.` : `🎯 خمّن الرقم (1-100). ${triesLeft} محاولات متبقية.`);
+        let feedback = customMsg || (stageCompleted ? `✅ أكملت ${stage.name}. انتقل للمرحلة التالية.` : `🎯 خمّن الرقم (1-100). لديك ${triesRemaining} محاولات.`);
         const disabled = (!gameActive) || stageCompleted || gameOver;
         const btnDisabled = disabled ? "disabled-btn" : "";
         const inputDisabled = disabled ? "disabled" : "";
@@ -774,90 +799,113 @@
         let btns = `<button class="back-home-btn" id="homeBtn">🏠 الرئيسية</button>`;
         if (stageCompleted && !gameOver && currentStage < STAGES.length - 1) {
             btns = `<button class="action-btn" id="nextBtn">🌟 المرحلة التالية 🌟</button>` + btns;
-        } else if (!gameActive && !stageCompleted && triesLeft === 0) {
-            btns = `<button class="action-btn" id="restartBtn">🔄 ابدأ من البداية 🔄</button>` + btns;
+        } else if (!gameActive && !stageCompleted && triesRemaining === 0) {
+            btns = `<button class="action-btn" id="restartHomeBtn">🔄 العودة للرئيسية 🔄</button>` + btns;
         } else {
-            btns += `<button class="action-btn" id="resetBtn" style="margin-top:6px;">🔄 إعادة الضبط</button>`;
+            btns += `<button class="action-btn" id="resetHomeBtn" style="margin-top:6px;">🏠 اختيار مرحلة جديدة</button>`;
         }
         
         const html = `
             <div class="flex-between">
                 <div class="stage-badge">🏅 ${stage.name}</div>
-                <div class="tries-box">🎲 المحاولات <span>${triesLeft}</span> / ${stage.maxTries}</div>
+                <div class="tries-box">🎲 المحاولات <span>${triesRemaining}</span> / ${stage.maxTries}</div>
             </div>
             <div class="secret-area">
                 <div class="guess-range">الرقم السري</div>
                 <div class="secret-placeholder">????</div>
-                <div style="font-size:0.7rem; color:#e8c97a;">المرحلة ${stageNum} من 5</div>
+                <div style="font-size:0.65rem; color:#e8c97a;">المرحلة ${stageNum} من ${STAGES.length}</div>
             </div>
-            <div style="margin:12px 0;">
+            <div style="margin:8px 0;">
                 <input type="number" id="guessInput" class="guess-input" placeholder="أدخل رقم تخمينك" min="1" max="100" ${inputDisabled} inputmode="numeric">
             </div>
             <button class="guess-btn ${btnDisabled}" id="submitGuess">🔮 خمّن 🔮</button>
             <div class="feedback-message">${feedback}</div>
             ${btns}
-            <footer>⚜️ لغز الأرقام | تصميم سعود ⚜️</footer>
         `;
-        root.innerHTML = html;
+        scrollContent.innerHTML = html;
         
         if (!disabled) {
             document.getElementById('submitGuess')?.addEventListener('click', (e) => { e.preventDefault(); handleGuess(); });
             document.getElementById('guessInput')?.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleGuess(); } });
         }
         document.getElementById('nextBtn')?.addEventListener('click', (e) => { e.preventDefault(); nextStage(); });
-        document.getElementById('restartBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetGame(); });
-        document.getElementById('resetBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetGame(); });
+        document.getElementById('restartHomeBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
+        document.getElementById('resetHomeBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
         document.getElementById('homeBtn')?.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
     }
     
-    function renderEnd(isVictory) {
+    function renderEnd(isVictory, correctNumber = null) {
+        const stage = STAGES[currentStage] || STAGES[0];
         const title = isVictory ? "🏆 إنجاز عظيم 🏆" : "نهاية الرحلة";
         const icon = isVictory ? "👑🏅🌟" : "⚡🎲💔";
-        const sub = isVictory ? "أكملت المراحل الخمس ببراعة! أنت بطل التخمين." : `لم تستطع اجتياز ${STAGES[currentStage].name}. الأبطال يعيدون المحاولة.`;
+        let sub = "";
+        if (isVictory) {
+            sub = "أكملت جميع المراحل الأربع ببراعة! أنت بطل التخمين.";
+        } else {
+            sub = `لم تستطع اجتياز ${stage.name}. الرقم الصحيح كان ${correctNumber}.`;
+        }
         const html = `
             <div class="end-screen">
-                <div style="text-align:center; margin-bottom:12px;"><div class="stage-badge">ختام التحدي</div></div>
+                <div style="text-align:center; margin-bottom:8px;"><div class="stage-badge">ختام التحدي</div></div>
                 <div class="trophy-icon">${icon}</div>
                 <div class="final-message">${title}</div>
-                <div style="font-size:0.9rem; margin:12px 0; color:#c9e0c9;">${sub}</div>
-                <button class="restart-btn" id="globalRestart">🔄 رحلة جديدة 🔄</button>
-                <button class="back-home-btn" id="homeEndBtn" style="margin-top:12px;">🏠 الرئيسية</button>
-                <footer>✨ تصميم سعود | لغز الأرقام الذهبي ✨</footer>
+                <div style="font-size:0.9rem; margin:10px 0; color:#c9e0c9;">${sub}</div>
+                <button class="restart-btn" id="homeFromEnd">🏠 الصفحة الرئيسية</button>
+                <button class="back-home-btn" id="retryHome" style="margin-top:10px;">🔄 اختيار مرحلة أخرى</button>
             </div>
         `;
-        root.innerHTML = html;
-        document.getElementById('globalRestart')?.addEventListener('click', (e) => { e.preventDefault(); resetGame(); });
-        document.getElementById('homeEndBtn')?.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
+        scrollContent.innerHTML = html;
+        document.getElementById('homeFromEnd')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
+        document.getElementById('retryHome')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
     }
     
     function renderHome() {
+        // بناء اختيار المراحل - تصميم كبير
+        let stagesHtml = '<div class="stages-selector">';
+        STAGES.forEach((stage, idx) => {
+            const isSelected = (selectedStageIndex === idx);
+            const selectedClass = isSelected ? 'selected' : '';
+            stagesHtml += `
+                <div class="stage-card ${selectedClass}" data-stage="${idx}">
+                    <div class="stage-card-name">✨ ${stage.name} ✨</div>
+                    <div class="stage-card-tries">🎲 ${stage.maxTries} محاولات</div>
+                </div>
+            `;
+        });
+        stagesHtml += '</div>';
+        
         const html = `
-            <div class="premium-header">
-                <div class="game-title">🔢 لغز الأرقام 🔢</div>
-                <div class="designer-name">من المصمم <span style="color:#f5da9e;">سعود</span></div>
-            </div>
             <div class="card">
                 <div class="section-title"><span>🎯</span> كيف تلعب</div>
-                <div class="intro-text">الذكاء الاصطناعي يختار رقمًا سريًا بين <span class="highlight">1 و 100</span>. عليك تخمينه بعدد محدود من المحاولات. <strong>كل مرحلة أصعب!</strong> المحاولات تقل تدريجيًا.</div>
+                <div class="intro-text">الذكاء الاصطناعي يختار رقمًا سريًا بين <span class="highlight">1 و 100</span>. خمّن الرقم قبل نفاذ المحاولات! <strong>كل مرحلة أصعب</strong> والمحاولات تقل تدريجيًا.</div>
             </div>
-            <div class="card">
-                <div class="section-title"><span>⚡</span> مراحل التحدي</div>
-                <div class="stages-list">
-                    <div class="stage-item"><span class="stage-name">🌟 المرحلة الأولى</span><span class="stage-tries">🔟 محاولات</span></div>
-                    <div class="stage-item"><span class="stage-name">⚜️ المرحلة الثانية</span><span class="stage-tries">8 محاولات</span></div>
-                    <div class="stage-item"><span class="stage-name">🔥 المرحلة الثالثة</span><span class="stage-tries">6 محاولات</span></div>
-                    <div class="stage-item"><span class="stage-name">💎 المرحلة الرابعة</span><span class="stage-tries">4 محاولات</span></div>
-                    <div class="stage-item"><span class="stage-name">🏆 المرحلة الخامسة</span><span class="stage-tries">3 محاولات</span></div>
-                </div>
-                <div class="intro-text" style="margin-top:10px;">💡 استخدم تلميحات "أكبر/أصغر" وخطط لمحاولاتك بذكاء.</div>
+            <div class="card" style="padding: 14px 16px;">
+                <div class="section-title"><span>⚡</span> اختر مرحلتك</div>
+                ${stagesHtml}
+                <div class="intro-text" style="margin-top:12px; text-align:center;">💡 اضغط على المرحلة التي تريد البدء منها</div>
             </div>
-            <button class="start-btn" id="startNow">🚀 ابدأ التحدي 🚀</button>
-            <footer>⚜️ طور حدسك واجتاز المراحل | تصميم سعود ⚜️</footer>
+            <button class="start-btn" id="startSelectedBtn">🚀 ابدأ المرحلة المختارة 🚀</button>
         `;
-        root.innerHTML = html;
-        document.getElementById('startNow')?.addEventListener('click', (e) => { e.preventDefault(); startGame(); });
+        scrollContent.innerHTML = html;
+        
+        // إضافة حدث اختيار المرحلة
+        document.querySelectorAll('.stage-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const stageIdx = parseInt(card.dataset.stage);
+                selectedStageIndex = stageIdx;
+                document.querySelectorAll('.stage-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                playSound('click');
+            });
+        });
+        
+        document.getElementById('startSelectedBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            startSelectedStage();
+        });
     }
     
+    // بدء التطبيق
     renderHome();
 </script>
 </body>
