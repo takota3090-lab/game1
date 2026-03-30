@@ -2,923 +2,961 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, shrink-to-fit=no">
-    <title>لغز الأرقام | تصميم سعود</title>
-    <!-- خطوط عربية فاخرة -->
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Changa:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أبو بسام لقطع السيارات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        :root {
+            --primary: #D4AF37;
+            --primary-light: #F4D03F;
+            --primary-dark: #B8860B;
+            --bg-dark: #F8F9FA;
+            --bg-card: #FFFFFF;
+            --bg-input: #F0F2F5;
+            --text-primary: #1A1A2E;
+            --text-secondary: #6C757D;
+            --accent: #FFD700;
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #F4D03F 50%, #D4AF37 100%);
+            --gradient-dark: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+            --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.3);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark-theme {
+            --bg-dark: #0A0A0F;
+            --bg-card: #12121A;
+            --bg-input: #1A1A24;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --gradient-dark: linear-gradient(180deg, #12121A 0%, #0A0A0F 100%);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--gradient-dark);
+            padding-bottom: 75px;
+            transition: background 0.3s ease;
+        }
+
+        /* Amazon-style Header */
+        .header {
+            background: #232F3E;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        body.dark-theme .header {
+            background: #131921;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-gold);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: #232F3E;
+        }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            background: none;
+            -webkit-text-fill-color: white;
+        }
+
+        /* Amazon-style Search Bar */
+        .search-bar-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-bar {
             width: 100%;
-            height: 100%;
+            padding: 10px 40px 10px 16px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            color: #1A1A2E;
+            outline: none;
+        }
+
+        .search-icon-header {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            fill: #666;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .cart-btn, .user-btn, .theme-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-btn svg, .user-btn svg, .theme-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #FF4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #232F3E 0%, #37475A 100%);
+            margin: 12px;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-banner h2 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .hero-banner p {
+            color: #DDD;
+            font-size: 12px;
+        }
+
+        /* Promo Text */
+        .promo-text {
+            padding: 0 12px;
+            margin-bottom: 16px;
+        }
+
+        .promo-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            border-right: 4px solid var(--primary);
+            box-shadow: var(--shadow-card);
+        }
+
+        .promo-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        /* Section Header */
+        .section-header {
+            padding: 0 12px;
+            margin: 20px 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-link {
+            font-size: 12px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Horizontal Scroll Chips */
+        .chips-scroll {
+            padding: 0 12px;
+            overflow-x: auto;
+            display: flex;
+            gap: 10px;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .chips-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            padding: 8px 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-card);
+        }
+
+        .chip:hover, .chip.active {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Brand Grid */
+        .brands-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 12px;
+            margin-top: 12px;
+        }
+
+        .brand-item {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 30px;
+            padding: 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Product Card - Amazon Style (Horizontal) */
+        .product-card {
+            background: var(--bg-card);
+            margin: 0 12px 12px 12px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: var(--bg-input);
+            flex-shrink: 0;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
             overflow: hidden;
+        }
+
+        .product-code {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0;
+        }
+
+        .product-location {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .add-to-cart-btn {
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0A0A0F;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Search Forms (Modal-like appearance) */
+        .search-form {
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-        }
-
-        body {
-            background: radial-gradient(circle at 30% 10%, #0a2a2a, #041818);
-            font-family: 'Almarai', 'Changa', 'Reem Kufi', system-ui, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0;
-            margin: 0;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        /* حاوية رئيسية - ملء الشاشة بدون تمرير */
-        .game-container {
-            width: 100%;
-            height: 100%;
-            max-width: 550px;
-            background: linear-gradient(145deg, #1a3a3a 0%, #0e2a2a 100%);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-            box-shadow: none;
-        }
-
-        /* محتوى - بدون تمرير خارجي، كل شيء داخل الحاوية */
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            padding: 16px 14px 12px;
-        }
-
-        /* الهيدر */
-        .premium-header {
-            text-align: center;
-            margin-bottom: 8px;
-            flex-shrink: 0;
-        }
-
-        .game-title {
-            font-size: 1.7rem;
-            font-weight: 800;
-            font-family: 'Changa', 'Almarai', sans-serif;
-            background: linear-gradient(135deg, #f9e0a0, #e8c97a, #d4ae5a);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 2px;
-        }
-
-        .designer-name {
-            font-size: 0.7rem;
-            font-family: 'Reem Kufi', sans-serif;
-            color: #e8c97a;
-            border-top: 1px solid rgba(232, 201, 122, 0.4);
-            display: inline-block;
-            padding-top: 4px;
-        }
-
-        /* منطقة المحتوى القابلة للتمرير بخفة - فقط عند الحاجة */
-        .scroll-area {
-            flex: 1;
+            background: var(--bg-dark);
+            z-index: 200;
             overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: thin;
-            scrollbar-color: #e8c97a #2e5a5a;
-            -webkit-overflow-scrolling: touch;
-            margin: 0 -4px;
-            padding: 0 4px;
-        }
-        
-        .scroll-area::-webkit-scrollbar {
-            width: 3px;
-        }
-        
-        .scroll-area::-webkit-scrollbar-track {
-            background: #2e5a5a;
-            border-radius: 10px;
-        }
-        
-        .scroll-area::-webkit-scrollbar-thumb {
-            background: #e8c97a;
-            border-radius: 10px;
+            padding: 20px;
         }
 
-        /* بطاقات */
-        .card {
-            background: rgba(25, 55, 55, 0.6);
-            border-radius: 32px;
-            padding: 12px 14px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(232, 201, 122, 0.35);
-            backdrop-filter: blur(4px);
+        .search-form.active {
+            display: block;
         }
 
-        .section-title {
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: 'Changa', sans-serif;
-            color: #f5da9e;
-            margin-bottom: 8px;
+        .form-header {
             display: flex;
             align-items: center;
-            gap: 6px;
-            border-right: 3px solid #f5da9e;
-            padding-right: 10px;
-        }
-
-        .intro-text {
-            color: #e0f0e0;
-            line-height: 1.45;
-            font-size: 0.8rem;
-            font-family: 'Almarai', sans-serif;
-        }
-
-        /* اختيار المراحل - شبكة 2x2 */
-        .stages-selector {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin: 10px 0 6px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
         }
 
-        .stage-card {
-            background: linear-gradient(135deg, rgba(20, 55, 55, 0.9), rgba(10, 35, 35, 0.95));
-            border-radius: 44px;
-            padding: 14px 6px;
-            text-align: center;
-            cursor: pointer;
-            border: 2px solid rgba(232, 201, 122, 0.5);
-            transition: all 0.2s ease;
-            touch-action: manipulation;
-        }
-        
-        .stage-card:active {
-            transform: scale(0.97);
-        }
-        
-        .stage-card.selected {
-            background: linear-gradient(135deg, #e8c97a, #d4ae5a);
-            border-color: #fff0cc;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        .stage-card.selected .stage-card-name {
-            color: #1a3a3a;
-        }
-        
-        .stage-card.selected .stage-card-tries {
-            background: rgba(26, 58, 58, 0.3);
-            color: #1a3a3a;
-            border-color: #1a3a3a;
-        }
-        
-        .stage-card-name {
-            font-weight: 800;
-            font-family: 'Changa', sans-serif;
-            color: #f5da9e;
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-        
-        .stage-card-tries {
-            font-size: 0.7rem;
-            font-family: 'Reem Kufi', monospace;
-            color: #e8c97a;
-            background: rgba(0, 0, 0, 0.4);
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 40px;
-            border: 1px solid rgba(232, 201, 122, 0.5);
-            font-weight: 600;
-        }
-
-        .highlight {
-            color: #f5da9e;
-            font-weight: 800;
-        }
-
-        .start-btn {
-            background: linear-gradient(125deg, #e8c97a, #d4ae5a);
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-input);
             border: none;
-            padding: 12px 16px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            font-family: 'Changa', sans-serif;
-            border-radius: 60px;
-            color: #1a3a3a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-primary);
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .input-field {
             width: 100%;
-            margin: 8px 0 4px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            touch-action: manipulation;
-            transition: transform 0.1s ease;
-        }
-
-        .start-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* منطقة اللعب */
-        .stage-badge {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 5px 12px;
-            border-radius: 40px;
-            font-weight: 700;
-            font-family: 'Changa', sans-serif;
-            font-size: 0.8rem;
-            color: #f5da9e;
-            border: 1px solid rgba(232, 201, 122, 0.5);
-        }
-
-        .tries-box {
-            background: rgba(0, 0, 0, 0.45);
-            padding: 5px 12px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            font-family: 'Almarai', sans-serif;
-            color: #d0e8e0;
-            border: 1px solid rgba(232, 201, 122, 0.5);
-        }
-
-        .tries-box span {
-            color: #f5da9e;
-            font-size: 1.1rem;
-            font-weight: 800;
-        }
-
-        .secret-area {
-            background: linear-gradient(145deg, #1a4545, #0e3535);
-            border-radius: 48px;
             padding: 14px;
-            text-align: center;
-            border: 1px solid rgba(232, 201, 122, 0.6);
-            margin: 8px 0;
-        }
-
-        .guess-range {
-            font-size: 0.75rem;
-            color: #e8c97a;
-            font-weight: 500;
-        }
-
-        .secret-placeholder {
-            font-size: 2.2rem;
-            font-weight: 800;
-            font-family: 'Changa', monospace;
-            color: #fff5e6;
-            margin: 4px 0;
-            letter-spacing: 6px;
-        }
-
-        .guess-input {
-            background: #1a4545;
-            border: 2px solid #e8c97a;
-            border-radius: 60px;
-            padding: 12px 16px;
-            font-size: 1.2rem;
-            text-align: center;
-            font-weight: 700;
-            font-family: 'Reem Kufi', monospace;
-            color: #fff5e6;
+            background: var(--bg-input);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
             outline: none;
+        }
+
+        .input-field:focus {
+            border-color: var(--primary);
+        }
+
+        .vin-input {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: monospace;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .vin-info {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .vin-info.active {
+            display: block;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .category-item {
+            background: var(--bg-input);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover, .category-item.active {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .submit-btn {
             width: 100%;
-            touch-action: manipulation;
-        }
-
-        .guess-input:focus {
-            border-color: #f5da9e;
-            box-shadow: 0 0 0 2px rgba(232, 201, 122, 0.3);
-        }
-
-        .guess-input::-webkit-outer-spin-button,
-        .guess-input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        .guess-input[type=number] {
-            -moz-appearance: textfield;
-            appearance: textfield;
-        }
-
-        .guess-btn {
-            background: linear-gradient(115deg, #e8c97a, #d4ae5a);
+            padding: 16px;
+            background: var(--gradient-gold);
             border: none;
-            padding: 12px;
-            font-size: 1.1rem;
-            font-weight: 800;
-            font-family: 'Changa', sans-serif;
-            border-radius: 60px;
-            color: #1a3a3a;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 8px;
-            transition: transform 0.1s ease;
-            touch-action: manipulation;
-        }
-
-        .guess-btn:active {
-            transform: scale(0.97);
-        }
-
-        .feedback-message {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 40px;
-            padding: 10px 12px;
-            text-align: center;
-            font-size: 0.8rem;
-            font-weight: 600;
-            font-family: 'Almarai', sans-serif;
-            color: #e8f0e8;
-            border-right: 3px solid #f5da9e;
-            word-break: break-word;
-            margin: 8px 0;
-        }
-
-        .action-btn {
-            background: rgba(30, 65, 65, 0.9);
-            border: 1px solid #e8c97a;
-            padding: 9px;
-            font-size: 0.85rem;
+            border-radius: 12px;
+            color: #0A0A0F;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
             font-weight: 700;
-            font-family: 'Almarai', sans-serif;
-            border-radius: 50px;
-            color: #f5da9e;
             cursor: pointer;
-            width: 100%;
-            margin-top: 6px;
-            transition: background 0.2s;
-            touch-action: manipulation;
+            margin-top: 24px;
         }
 
-        .action-btn:active {
-            background: rgba(232, 201, 122, 0.2);
+        /* Results Section */
+        .results-section {
+            display: none;
+            padding: 20px;
         }
 
-        .end-screen {
+        .results-section.active {
+            display: block;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            padding: 0 12px;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
             text-align: center;
-            padding: 20px 8px;
+            padding: 60px 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(212, 175, 55, 0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Bottom Navigation - Amazon Style */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 8px 16px 20px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            min-height: 280px;
-        }
-
-        .trophy-icon {
-            font-size: 3.5rem;
-            filter: drop-shadow(0 4px 12px rgba(232, 201, 122, 0.5));
-            margin: 6px;
-        }
-
-        .final-message {
-            font-size: 1.2rem;
-            font-weight: 800;
-            font-family: 'Changa', serif;
-            margin: 10px 0;
-            background: linear-gradient(125deg, #f5da9e, #e8c97a);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .restart-btn {
-            background: linear-gradient(115deg, #e8c97a, #d4ae5a);
-            border: none;
-            margin-top: 10px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            font-weight: 800;
-            font-family: 'Changa', sans-serif;
-            border-radius: 60px;
+            align-items: center;
+            gap: 4px;
             cursor: pointer;
-            width: 95%;
-            color: #1a3a3a;
+            padding: 6px 12px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            transition: all 0.2s;
         }
 
-        .back-home-btn {
-            background: transparent;
-            border: 1px solid #e8c97a;
-            padding: 8px;
-            font-size: 0.85rem;
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        .nav-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .nav-label {
+            font-size: 10px;
             font-weight: 600;
-            font-family: 'Almarai', sans-serif;
-            border-radius: 50px;
-            color: #f5da9e;
-            cursor: pointer;
-            margin-top: 8px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            display: none;
+            align-items: flex-end;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
             width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 20px 20px 0 0;
+            max-height: 85vh;
+            overflow-y: auto;
         }
 
-        footer {
-            font-size: 0.55rem;
-            font-family: 'Reem Kufi', sans-serif;
-            text-align: center;
-            padding: 8px 0 4px;
-            color: #8aae9a;
-            flex-shrink: 0;
-        }
-
-        .disabled-btn {
-            opacity: 0.5;
-            pointer-events: none;
-        }
-
-        .flex-between {
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
         }
 
-        /* زر الصوت */
-        .sound-toggle {
-            position: fixed;
-            bottom: 12px;
-            left: 12px;
-            background: rgba(20, 45, 45, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid #e8c97a;
-            border-radius: 50px;
-            padding: 6px 12px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        .close-modal {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-input);
+            border: none;
+            border-radius: 10px;
             cursor: pointer;
-            z-index: 1000;
-            font-family: 'Almarai', sans-serif;
-            font-size: 0.65rem;
-            color: #f5da9e;
-            touch-action: manipulation;
-        }
-        
-        .sound-toggle:active {
-            transform: scale(0.95);
         }
 
-        @keyframes shake {
-            0% { transform: translateX(0); }
-            20% { transform: translateX(-5px); }
-            40% { transform: translateX(5px); }
-            60% { transform: translateX(-3px); }
-            80% { transform: translateX(3px); }
-            100% { transform: translateX(0); }
-        }
-        
-        .shake-animation {
-            animation: shake 0.4s ease-in-out both;
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-input);
+            margin: 8px 16px;
+            border-radius: 12px;
         }
 
-        input::placeholder {
-            color: #7fa88a;
-            font-size: 0.8rem;
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
         }
 
-        /* تحسين للشاشات الصغيرة */
-        @media (max-width: 450px) {
-            .main-content {
-                padding: 12px 12px 8px;
-            }
-            .game-title {
-                font-size: 1.5rem;
-            }
-            .secret-placeholder {
-                font-size: 1.9rem;
-                letter-spacing: 5px;
-            }
-            .stage-card {
-                padding: 12px 4px;
-                border-radius: 40px;
-            }
-            .stage-card-name {
-                font-size: 0.9rem;
-            }
-            .stage-card-tries {
-                font-size: 0.65rem;
-                padding: 3px 8px;
-            }
-            .guess-input {
-                font-size: 1rem;
-                padding: 10px 14px;
-            }
+        .cart-total {
+            padding: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
         }
-        
-        @media (max-width: 380px) {
-            .game-title {
-                font-size: 1.3rem;
-            }
-            .secret-placeholder {
-                font-size: 1.6rem;
-                letter-spacing: 4px;
-            }
-            .stage-card-name {
-                font-size: 0.8rem;
-            }
+
+        .checkout-btn {
+            width: calc(100% - 32px);
+            margin: 16px;
+            padding: 14px;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
-<div class="game-container" id="gameRoot">
-    <div class="main-content" id="mainContent">
-        <div class="premium-header">
-            <div class="game-title">🔢 لغز الأرقام 🔢</div>
-            <div class="designer-name">من المصمم <span style="color:#f5da9e;">سعود</span></div>
-        </div>
-        <div class="scroll-area" id="scrollArea">
-            <!-- المحتوى الديناميكي -->
-        </div>
-        <footer>⚜️ 4 مراحل | تحدي الأذكياء ⚜️</footer>
-    </div>
-</div>
-<div class="sound-toggle" id="soundToggle">
-    <span>🔊</span>
-    <span>مؤثرات</span>
-</div>
-
-<script>
-    // ==================== نظام الصوت ====================
-    let soundEnabled = true;
-    let audioCtx = null;
-    
-    const initAudio = () => {
-        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-    };
-    
-    const playSound = (type) => {
-        if (!soundEnabled) return;
-        initAudio();
-        if (!audioCtx) return;
-        
-        try {
-            const oscillator = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            gainNode.gain.value = 0.2;
-            
-            switch(type) {
-                case 'correct':
-                    oscillator.frequency.value = 880;
-                    oscillator.type = 'sine';
-                    oscillator.start();
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.5);
-                    oscillator.stop(audioCtx.currentTime + 0.5);
-                    setTimeout(() => {
-                        if (audioCtx) {
-                            const osc2 = audioCtx.createOscillator();
-                            const gain2 = audioCtx.createGain();
-                            osc2.connect(gain2);
-                            gain2.connect(audioCtx.destination);
-                            osc2.frequency.value = 1100;
-                            osc2.type = 'sine';
-                            gain2.gain.value = 0.15;
-                            osc2.start();
-                            gain2.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.4);
-                            osc2.stop(audioCtx.currentTime + 0.4);
-                        }
-                    }, 100);
-                    break;
-                case 'wrong':
-                    oscillator.frequency.value = 160;
-                    oscillator.type = 'sawtooth';
-                    oscillator.start();
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.4);
-                    oscillator.stop(audioCtx.currentTime + 0.4);
-                    break;
-                case 'hint':
-                    oscillator.frequency.value = 523.25;
-                    oscillator.type = 'sine';
-                    gainNode.gain.value = 0.1;
-                    oscillator.start();
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.25);
-                    oscillator.stop(audioCtx.currentTime + 0.25);
-                    break;
-                case 'stageComplete':
-                    [523.25, 659.25, 784.0].forEach((freq, idx) => {
-                        setTimeout(() => {
-                            if (audioCtx) {
-                                const osc = audioCtx.createOscillator();
-                                const gain = audioCtx.createGain();
-                                osc.connect(gain);
-                                gain.connect(audioCtx.destination);
-                                osc.frequency.value = freq;
-                                osc.type = 'sine';
-                                gain.gain.value = 0.15;
-                                osc.start();
-                                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
-                                osc.stop(audioCtx.currentTime + 0.3);
-                            }
-                        }, idx * 100);
-                    });
-                    break;
-                case 'gameWin':
-                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-                        setTimeout(() => {
-                            if (audioCtx) {
-                                const osc = audioCtx.createOscillator();
-                                const gain = audioCtx.createGain();
-                                osc.connect(gain);
-                                gain.connect(audioCtx.destination);
-                                osc.frequency.value = freq;
-                                osc.type = 'sine';
-                                gain.gain.value = 0.18;
-                                osc.start();
-                                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.5);
-                                osc.stop(audioCtx.currentTime + 0.5);
-                            }
-                        }, idx * 120);
-                    });
-                    break;
-                case 'gameLose':
-                    oscillator.frequency.value = 110;
-                    oscillator.type = 'triangle';
-                    oscillator.start();
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.7);
-                    oscillator.stop(audioCtx.currentTime + 0.7);
-                    break;
-                case 'click':
-                    oscillator.frequency.value = 800;
-                    oscillator.type = 'sine';
-                    gainNode.gain.value = 0.07;
-                    oscillator.start();
-                    gainNode.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.08);
-                    oscillator.stop(audioCtx.currentTime + 0.08);
-                    break;
-                default: oscillator.stop();
-            }
-        } catch(e) { console.log('Audio error', e); }
-    };
-    
-    const shakeElement = () => {
-        const container = document.querySelector('.game-container');
-        if (container) {
-            container.classList.add('shake-animation');
-            setTimeout(() => container.classList.remove('shake-animation'), 400);
-        }
-    };
-    
-    // ==================== 4 مراحل ====================
-    const STAGES = [
-        { maxTries: 10, name: "المرحلة الأولى" },
-        { maxTries: 8,  name: "المرحلة الثانية" },
-        { maxTries: 6,  name: "المرحلة الثالثة" },
-        { maxTries: 4,  name: "المرحلة الرابعة" }
-    ];
-    
-    let currentStage = 0;
-    let secretNumber = null;
-    let triesRemaining = 0;
-    let gameActive = true;
-    let stageCompleted = false;
-    let gameOver = false;
-    let finalWin = false;
-    let onHome = true;
-    let selectedStageIndex = 0;
-    
-    const scrollArea = document.getElementById('scrollArea');
-    const soundBtn = document.getElementById('soundToggle');
-    
-    soundBtn.onclick = () => {
-        soundEnabled = !soundEnabled;
-        soundBtn.innerHTML = soundEnabled ? '<span>🔊</span><span>مؤثرات</span>' : '<span>🔇</span><span>كتم</span>';
-        if (soundEnabled) playSound('click');
-    };
-    
-    const enableAudioOnTouch = () => {
-        initAudio();
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-        document.removeEventListener('touchstart', enableAudioOnTouch);
-        document.removeEventListener('click', enableAudioOnTouch);
-    };
-    document.addEventListener('touchstart', enableAudioOnTouch);
-    document.addEventListener('click', enableAudioOnTouch);
-    
-    const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    
-    const initStage = (stageIdx) => {
-        if (stageIdx >= STAGES.length) { gameOver = true; finalWin = true; return; }
-        triesRemaining = STAGES[stageIdx].maxTries;
-        secretNumber = rand(1, 100);
-        gameActive = true;
-        stageCompleted = false;
-    };
-    
-    const startSelectedStage = () => {
-        onHome = false;
-        currentStage = selectedStageIndex;
-        gameOver = false;
-        finalWin = false;
-        stageCompleted = false;
-        initStage(currentStage);
-        renderGame();
-        playSound('click');
-    };
-    
-    const goHome = () => {
-        onHome = true;
-        renderHome();
-        playSound('click');
-    };
-    
-    const resetAndGoHome = () => {
-        onHome = true;
-        renderHome();
-        playSound('click');
-    };
-    
-    const nextStage = () => {
-        if (currentStage + 1 < STAGES.length) {
-            currentStage++;
-            initStage(currentStage);
-            renderGame();
-            playSound('click');
-        } else {
-            gameOver = true;
-            finalWin = true;
-            renderEnd(true);
-        }
-    };
-    
-    const handleGuess = () => {
-        if (!gameActive || stageCompleted || gameOver) return;
-        const input = document.getElementById('guessInput');
-        if (!input) return;
-        let val = input.value.trim();
-        if (val === "") {
-            renderGame("⚠️ أدخل رقمًا بين 1 و 100");
-            playSound('hint');
-            shakeElement();
-            return;
-        }
-        const guess = Number(val);
-        if (isNaN(guess) || !Number.isInteger(guess) || guess < 1 || guess > 100) {
-            renderGame("⚠️ الرقم من 1 إلى 100");
-            playSound('hint');
-            shakeElement();
-            return;
-        }
-        
-        triesRemaining--;
-        let msg = "";
-        
-        if (guess === secretNumber) {
-            stageCompleted = true;
-            gameActive = false;
-            msg = `🎉 رائع! الرقم السري ${secretNumber}. اجتزت ${STAGES[currentStage].name}! 🎉`;
-            playSound('correct');
-            playSound('stageComplete');
-            if (currentStage === STAGES.length - 1) {
-                gameOver = true;
-                finalWin = true;
-                playSound('gameWin');
-                renderEnd(true, secretNumber);
-                return;
-            } else {
-                renderGame(msg, true);
-                return;
-            }
-        } else if (triesRemaining === 0) {
-            gameActive = false;
-            stageCompleted = false;
-            gameOver = true;
-            finalWin = false;
-            playSound('gameLose');
-            renderEnd(false, secretNumber);
-            return;
-        } else {
-            const hint = guess > secretNumber ? "🔻 أصغر من" : "🔺 أكبر من";
-            msg = `${hint} ${guess}. تبقى ${triesRemaining} محاولات.`;
-            playSound('wrong');
-            shakeElement();
-        }
-        renderGame(msg, false);
-    };
-    
-    function renderGame(customMsg = null) {
-        if (gameOver) { renderEnd(finalWin, secretNumber); return; }
-        const stage = STAGES[currentStage];
-        const stageNum = currentStage + 1;
-        let feedback = customMsg || (stageCompleted ? `✅ أكملت ${stage.name}. انتقل للمرحلة التالية.` : `🎯 خمّن الرقم. لديك ${triesRemaining} محاولات.`);
-        const disabled = (!gameActive) || stageCompleted || gameOver;
-        const btnDisabled = disabled ? "disabled-btn" : "";
-        const inputDisabled = disabled ? "disabled" : "";
-        
-        let btns = `<button class="back-home-btn" id="homeBtn">🏠 الرئيسية</button>`;
-        if (stageCompleted && !gameOver && currentStage < STAGES.length - 1) {
-            btns = `<button class="action-btn" id="nextBtn">🌟 المرحلة التالية 🌟</button>` + btns;
-        } else if (!gameActive && !stageCompleted && triesRemaining === 0) {
-            btns = `<button class="action-btn" id="restartHomeBtn">🔄 العودة للرئيسية</button>` + btns;
-        } else {
-            btns += `<button class="action-btn" id="resetHomeBtn" style="margin-top:5px;">🏠 اختيار مرحلة جديدة</button>`;
-        }
-        
-        const html = `
-            <div class="flex-between">
-                <div class="stage-badge">🏅 ${stage.name}</div>
-                <div class="tries-box">🎲 المحاولات <span>${triesRemaining}</span> / ${stage.maxTries}</div>
-            </div>
-            <div class="secret-area">
-                <div class="guess-range">الرقم السري</div>
-                <div class="secret-placeholder">????</div>
-                <div style="font-size:0.6rem; color:#e8c97a;">المرحلة ${stageNum} من ${STAGES.length}</div>
-            </div>
-            <div style="margin:6px 0;">
-                <input type="number" id="guessInput" class="guess-input" placeholder="أدخل رقم تخمينك" min="1" max="100" ${inputDisabled} inputmode="numeric">
-            </div>
-            <button class="guess-btn ${btnDisabled}" id="submitGuess">🔮 خمّن 🔮</button>
-            <div class="feedback-message">${feedback}</div>
-            ${btns}
-        `;
-        scrollArea.innerHTML = html;
-        
-        if (!disabled) {
-            const submitBtn = document.getElementById('submitGuess');
-            if (submitBtn) submitBtn.addEventListener('click', (e) => { e.preventDefault(); handleGuess(); });
-            const inputField = document.getElementById('guessInput');
-            if (inputField) inputField.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleGuess(); } });
-        }
-        document.getElementById('nextBtn')?.addEventListener('click', (e) => { e.preventDefault(); nextStage(); });
-        document.getElementById('restartHomeBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
-        document.getElementById('resetHomeBtn')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
-        document.getElementById('homeBtn')?.addEventListener('click', (e) => { e.preventDefault(); goHome(); });
-    }
-    
-    function renderEnd(isVictory, correctNumber = null) {
-        const stage = STAGES[currentStage] || STAGES[0];
-        const title = isVictory ? "🏆 إنجاز عظيم 🏆" : "نهاية الرحلة";
-        const icon = isVictory ? "👑🏅🌟" : "⚡🎲💔";
-        let sub = isVictory ? "أكملت المراحل الأربع ببراعة! أنت بطل التخمين." : `لم تستطع اجتياز ${stage.name}. الرقم الصحيح كان ${correctNumber}.`;
-        const html = `
-            <div class="end-screen">
-                <div style="text-align:center; margin-bottom:6px;"><div class="stage-badge">ختام التحدي</div></div>
-                <div class="trophy-icon">${icon}</div>
-                <div class="final-message">${title}</div>
-                <div style="font-size:0.85rem; margin:8px 0; color:#d0e8e0;">${sub}</div>
-                <button class="restart-btn" id="homeFromEnd">🏠 الصفحة الرئيسية</button>
-                <button class="back-home-btn" id="retryHome" style="margin-top:8px;">🔄 اختيار مرحلة أخرى</button>
-            </div>
-        `;
-        scrollArea.innerHTML = html;
-        document.getElementById('homeFromEnd')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
-        document.getElementById('retryHome')?.addEventListener('click', (e) => { e.preventDefault(); resetAndGoHome(); });
-    }
-    
-    function renderHome() {
-        let stagesHtml = '<div class="stages-selector">';
-        STAGES.forEach((stage, idx) => {
-            const isSelected = (selectedStageIndex === idx);
-            const selectedClass = isSelected ? 'selected' : '';
-            stagesHtml += `
-                <div class="stage-card ${selectedClass}" data-stage="${idx}">
-                    <div class="stage-card-name">✨ ${stage.name} ✨</div>
-                    <div class="stage-card-tries">🎲 ${stage.maxTries} محاولات</div>
+    <div class="app-container">
+        <!-- Amazon-style Header -->
+        <header class="header">
+            <div class="logo-section" onclick="showHome()">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
                 </div>
-            `;
-        });
-        stagesHtml += '</div>';
-        
-        const html = `
-            <div class="card">
-                <div class="section-title"><span>🎯</span> كيف تلعب</div>
-                <div class="intro-text">اختر رقمًا بين <span class="highlight">1 و 100</span> وخمّن الرقم السري قبل نفاذ المحاولات! كل مرحلة أصعب والمحاولات تقل.</div>
+                <div class="logo-text">
+                    <h1>أبو بسام</h1>
+                </div>
             </div>
-            <div class="card">
-                <div class="section-title"><span>⚡</span> اختر مرحلتك</div>
-                ${stagesHtml}
-                <div class="intro-text" style="margin-top:8px; text-align:center;">💡 اضغط على المرحلة التي تريد البدء منها</div>
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" placeholder="ابحث عن قطع غيار..." id="globalSearch" onkeypress="if(event.key==='Enter') globalSearch()">
+                <svg class="search-icon-header" viewBox="0 0 24 24" fill="#666">
+                    <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
             </div>
-            <button class="start-btn" id="startSelectedBtn">🚀 ابدأ المرحلة المختارة 🚀</button>
-        `;
-        scrollArea.innerHTML = html;
-        
-        document.querySelectorAll('.stage-card').forEach(card => {
-            card.addEventListener('click', (e) => {
-                const stageIdx = parseInt(card.dataset.stage);
-                selectedStageIndex = stageIdx;
-                document.querySelectorAll('.stage-card').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-                playSound('click');
-            });
+            <div class="header-actions">
+                <div class="theme-btn" onclick="toggleTheme()">
+                    <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+                </div>
+                <div class="cart-btn" onclick="openCart()">
+                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    <span class="cart-count" id="cartCount" style="display: none;">0</span>
+                </div>
+                <div class="user-btn" onclick="openAuth()">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Page Content -->
+        <div id="homePage" class="page active">
+            <!-- Hero Banner -->
+            <div class="hero-banner">
+                <h2>أفضل قطع الغيار الأصلية</h2>
+                <p>اكتشف تشكيلتنا الواسعة من قطع الغيار الأصلية والمتوافقة</p>
+            </div>
+
+            <!-- Promo Text -->
+            <div class="promo-text">
+                <div class="promo-card">
+                    <p>
+                        <strong>تطبيق أبو بسام</strong> – قطع غيار السيارات بسرعة وموثوقية<br><br>
+                        مع تطبيق أبو بسام، نوفر لك قطع غيار السيارات لأكثر من 19 شركة مختلفة في مكان واحد. سواء كنت تبحث عن قطعة نادرة أو شائعة، نوصلها لك خلال 7 أيام كحد أقصى. وفر وقتك وجهدك، واستلم قطعك وأنت في مكانك.<br><br>
+                        <strong>أبو بسام … وصول سريع، قطع موثوقة.</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Search Chips (Amazon-style categories) -->
+            <div class="section-header">
+                <span class="section-title">ابحث بـ</span>
+            </div>
+            <div class="chips-scroll">
+                <div class="chip" onclick="showSearch('vin')">🔍 رقم الهيكل (VIN)</div>
+                <div class="chip" onclick="showSearch('make')">🚗 النوع والموديل</div>
+                <div class="chip" onclick="showSearch('part')">🔢 رقم القطعة</div>
+                <div class="chip" onclick="showSearch('category')">📂 الفئات</div>
+            </div>
+
+            <!-- Popular Brands -->
+            <div class="section-header">
+                <span class="section-title">أشهر الماركات</span>
+                <span class="section-link" onclick="showSearch('make')">عرض الكل</span>
+            </div>
+            <div class="brands-grid" id="brandsGrid"></div>
+
+            <!-- Featured Products Section -->
+            <div class="section-header">
+                <span class="section-title">القطع الأكثر طلباً</span>
+            </div>
+            <div id="featuredProducts"></div>
+        </div>
+
+        <!-- Search Forms (Modal style) -->
+        <div id="vinSearch" class="search-form">
+            <div class="form-header">
+                <button class="back-btn" onclick="showHome()">
+                    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+                </button>
+                <h2 class="form-title">البحث برقم الهيكل</h2>
+            </div>
+            <div class="input-group">
+                <label class="input-label">أدخل رقم الهيكل (VIN)</label>
+                <input type="text" class="input-field vin-input" id="vinInput" placeholder="JT3BL1DZ0B..." maxlength="17" oninput="decodeVIN(this.value)">
+            </div>
+            <div class="vin-info" id="vinInfo">
+                <div class="vin-info-title">معلومات المركبة المكتشفة</div>
+                <div class="vin-info-row"><span>الشركة المصنعة:</span><span id="vinMake">-</span></div>
+                <div class="vin-info-row"><span>الدولة:</span><span id="vinCountry">-</span></div>
+                <div class="vin-info-row"><span>سنة الصنع:</span><span id="vinYear">-</span></div>
+                <div class="vin-info-row"><span>نوع المركبة:</span><span id="vinType">-</span></div>
+            </div>
+            <button class="submit-btn" id="vinSearchBtn" onclick="searchByVIN()">البحث عن القطع المتوافقة</button>
+        </div>
+
+        <div id="makeSearch" class="search-form">
+            <div class="form-header"><button class="back-btn" onclick="showHome()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><h2 class="form-title">البحث بالنوع والموديل</h2></div>
+            <div class="input-group"><label class="input-label">الشركة المصنعة</label><select class="input-field" id="makeSelect" onchange="updateModels()"><option value="">اختر الشركة</option><option value="Lexus">Lexus</option><option value="Toyota">Toyota</option><option value="Kia">Kia</option><option value="Hyundai">Hyundai</option><option value="Nissan">Nissan</option><option value="Mazda">Mazda</option><option value="Chery">Chery</option><option value="Geely">Geely</option><option value="GAC">GAC</option><option value="MG">MG</option><option value="Changan">Changan</option><option value="Ford">Ford</option><option value="Chevrolet">Chevrolet</option><option value="Honda">Honda</option><option value="Mitsubishi">Mitsubishi</option></select></div>
+            <div class="input-group"><label class="input-label">الموديل</label><select class="input-field" id="modelSelect" disabled><option value="">اختر الموديل</option></select></div>
+            <div class="input-group"><label class="input-label">سنة الصنع</label><select class="input-field" id="yearSelect"><option value="">اختر السنة</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div>
+            <button class="submit-btn" onclick="searchByMake()">البحث عن القطع</button>
+        </div>
+
+        <div id="partSearch" class="search-form">
+            <div class="form-header"><button class="back-btn" onclick="showHome()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><h2 class="form-title">البحث برقم القطعة</h2></div>
+            <div class="input-group"><label class="input-label">رقم القطعة OEM</label><input type="text" class="input-field" id="partInput" placeholder="مثال: 90919-02244"></div>
+            <button class="submit-btn" onclick="searchByPart()">البحث</button>
+        </div>
+
+        <div id="categorySearch" class="search-form">
+            <div class="form-header"><button class="back-btn" onclick="showHome()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><h2 class="form-title">البحث بالفئة</h2></div>
+            <div class="category-grid">
+                <div class="category-item" onclick="selectCategory(this, 'engine')"><div class="category-icon">🔧</div><div class="category-name">المحرك</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'brakes')"><div class="category-icon">🛑</div><div class="category-name">الفرامل</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'suspension')"><div class="category-icon">🛞</div><div class="category-name">الكفرات</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'electrical')"><div class="category-icon">⚡</div><div class="category-name">الكهرباء</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'transmission')"><div class="category-icon">⚙️</div><div class="category-name">الناقل</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'body')"><div class="category-icon">🚗</div><div class="category-name">الهيكل</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'ac')"><div class="category-icon">❄️</div><div class="category-name">التكييف</div></div>
+                <div class="category-item" onclick="selectCategory(this, 'filters')"><div class="category-icon">🔄</div><div class="category-name">الفلاتر</div></div>
+            </div>
+            <button class="submit-btn" onclick="searchByCategory()">عرض القطع</button>
+        </div>
+
+        <!-- Loading & Results -->
+        <div id="loading" class="loading"><div class="spinner"></div><p>جاري البحث...</p></div>
+        <div id="results" class="results-section">
+            <div class="form-header"><button class="back-btn" onclick="showHome()"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><h2 class="form-title">نتائج البحث</h2></div>
+            <p class="results-count">تم العثور على <span id="resultsNumber">0</span> قطعة</p>
+            <div id="resultsList"></div>
+        </div>
+
+        <!-- Modals -->
+        <div class="modal-overlay" id="cartModal" onclick="closeCart(event)"><div class="modal-content" onclick="event.stopPropagation()"><div class="modal-header"><h3>سلة التسوق</h3><button class="close-modal" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div id="cartFooter" style="display:none"><div class="cart-total"><span>الإجمالي:</span><span id="cartTotal">0 ر.س</span></div><button class="checkout-btn">إتمام الشراء</button></div></div></div>
+        <div class="modal-overlay" id="authModal" onclick="closeAuth(event)"><div class="modal-content" onclick="event.stopPropagation()"><div class="modal-header"><h3>حسابي</h3><button class="close-modal" onclick="closeAuth()">✕</button></div><div class="auth-tabs" style="display:flex;padding:16px"><button class="auth-tab active" onclick="switchTab('login')">تسجيل الدخول</button><button class="auth-tab" onclick="switchTab('register')">إنشاء حساب</button></div><div id="loginForm" class="auth-form" style="padding:16px"><input type="text" class="input-field" placeholder="البريد الإلكتروني" style="margin-bottom:12px"><input type="password" class="input-field" placeholder="كلمة المرور"><button class="submit-btn" style="margin-top:16px">تسجيل الدخول</button></div><div id="registerForm" style="display:none;padding:16px"><input type="text" class="input-field" placeholder="الاسم الكامل" style="margin-bottom:12px"><input type="tel" class="input-field" placeholder="رقم الجوال" style="margin-bottom:12px"><input type="email" class="input-field" placeholder="البريد الإلكتروني" style="margin-bottom:12px"><input type="password" class="input-field" placeholder="كلمة المرور"><button class="submit-btn" style="margin-top:16px">إنشاء حساب</button></div></div></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showHome()"><div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div><span class="nav-label">الرئيسية</span></div>
+            <div class="nav-item" onclick="openAuth()"><div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div><span class="nav-label">حسابي</span></div>
+            <div class="nav-item" onclick="window.open('https://wa.me/966500000000?text=مرحباً، أحتاج مساعدة', '_blank')"><div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.077 4.928C17.191 3.041 14.683 2 12.006 2 6.798 2 2.55 6.247 2.543 11.455c-.002 1.676.436 3.311 1.266 4.748L2 22l5.932-1.56c1.387.757 2.949 1.156 4.537 1.156h.004c5.205 0 9.454-4.249 9.462-9.458.004-2.526-.979-4.9-2.758-6.68z"/></svg></div><span class="nav-label">الدعم</span></div>
+        </nav>
+    </div>
+
+    <script>
+        const brandIcons = {'Lexus':'🇯🇵','Toyota':'🇯🇵','Kia':'🇰🇷','Hyundai':'🇰🇷','Nissan':'🇯🇵','Mazda':'🇯🇵','Chery':'🇨🇳','Geely':'🇨🇳','GAC':'🇨🇳','MG':'🇬🇧','Changan':'🇨🇳','Ford':'🇺🇸','Chevrolet':'🇺🇸','Honda':'🇯🇵','Mitsubishi':'🇯🇵'};
+        const brandList = ['Lexus','Toyota','Kia','Hyundai','Nissan','Mazda','Chery','Geely','GAC','MG','Changan','Ford','Chevrolet','Honda','Mitsubishi'];
+        const brandsGrid = document.getElementById('brandsGrid');
+        brandList.forEach(brand => {
+            const div = document.createElement('div');
+            div.className = 'brand-item';
+            div.innerHTML = `<span>${brandIcons[brand]||'🚗'}</span><span>${brand}</span>`;
+            div.onclick = () => { showSearch('make'); setTimeout(()=>{ document.getElementById('makeSelect').value=brand; updateModels(); },100); };
+            brandsGrid.appendChild(div);
         });
-        
-        document.getElementById('startSelectedBtn')?.addEventListener('click', (e) => {
-            e.preventDefault();
-            startSelectedStage();
-        });
-    }
-    
-    renderHome();
-</script>
+
+        const wmiDatabase = {'JT3':{make:'Toyota',country:'اليابان'},'JT8':{make:'Lexus',country:'اليابان'},'JTD':{make:'Toyota',country:'اليابان'},'KMH':{make:'Hyundai',country:'كوريا'},'KND':{make:'Kia',country:'كوريا'},'JN1':{make:'Nissan',country:'اليابان'},'JM1':{make:'Mazda',country:'اليابان'},'JHM':{make:'Honda',country:'اليابان'},'JA3':{make:'Mitsubishi',country:'اليابان'},'1G1':{make:'Chevrolet',country:'الولايات المتحدة'},'1FA':{make:'Ford',country:'الولايات المتحدة'}};
+        const yearCodes = {'A':2010,'B':2011,'C':2012,'D':2013,'E':2014,'F':2015,'G':2016,'H':2017,'J':2018,'K':2019,'L':2020,'M':2021,'N':2022,'P':2023,'R':2024,'S':2025};
+        const brandModels = {'Toyota':['Camry','Corolla','Land Cruiser'],'Lexus':['ES','RX','LX'],'Hyundai':['Elantra','Sonata','Tucson'],'Kia':['Sportage','Sorento','K5'],'Nissan':['Altima','Patrol','X-Trail'],'Honda':['Accord','Civic','CR-V']};
+        const sampleParts = [
+            { id:1, name:'فلتر زيت أصلي تويوتا', price:85, code:'90919-YZZE1', image:'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=200&h=200&fit=crop', availability:'متوفر', location:'الرياض' },
+            { id:2, name:'فرامل أمامية (طقم كامل)', price:320, code:'04465-35290', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop', availability:'متوفر', location:'جدة' },
+            { id:3, name:'شمعات إشعال (4 قطع)', price:145, code:'90919-02244', image:'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=200&h=200&fit=crop', availability:'متوفر', location:'الدمام' },
+            { id:4, name:'فلتر هواء رياضي', price:65, code:'17801-0L040', image:'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=200&h=200&fit=crop', availability:'نفذت الكمية', location:'الرياض' },
+            { id:5, name:'تيل فرامل خلفي سيراميك', price:180, code:'04466-60140', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop', availability:'متوفر', location:'مكة' },
+            { id:6, name:'بطارية 12V 70Ah', price:450, code:'28800-YZZAB', image:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop', availability:'متوفر', location:'الرياض' }
+        ];
+
+        let cart = [], selectedCategory = null, currentVINData = null;
+
+        function renderProducts(containerId, products) {
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.image}" class="product-image" alt="${p.name}">
+                    <div class="product-details">
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-code">${p.code}</div>
+                        <div class="product-price">${p.price} ر.س</div>
+                        <div class="product-location">📍 ${p.location} | ${p.availability}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${p.id})">➕ أضف للسلة</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showHome() {
+            document.querySelectorAll('.search-form, .results-section, .loading').forEach(el => el.classList.remove('active'));
+            document.getElementById('homePage').style.display = 'block';
+            renderProducts('featuredProducts', sampleParts.slice(0,4));
+            document.querySelectorAll('.nav-item').forEach((item,i)=>item.classList.toggle('active',i===0));
+        }
+
+        function showSearch(type) {
+            document.getElementById('homePage').style.display = 'none';
+            document.querySelectorAll('.search-form, .results-section, .loading').forEach(el => el.classList.remove('active'));
+            const forms = { vin:'vinSearch', make:'makeSearch', part:'partSearch', category:'categorySearch' };
+            document.getElementById(forms[type]).classList.add('active');
+        }
+
+        function decodeVIN(vin) {
+            vin = vin.toUpperCase().slice(0,17);
+            const info = document.getElementById('vinInfo');
+            const wmi = vin.substring(0,3);
+            const data = wmiDatabase[wmi];
+            if(data && vin.length>=3) {
+                document.getElementById('vinMake').textContent = data.make;
+                document.getElementById('vinCountry').textContent = data.country;
+                document.getElementById('vinYear').textContent = yearCodes[vin[9]] || '-';
+                document.getElementById('vinType').textContent = 'سيارة';
+                info.classList.add('active');
+                currentVINData = data;
+                document.getElementById('vinSearchBtn').disabled = false;
+            } else { info.classList.remove('active'); currentVINData = null; }
+        }
+
+        function updateModels() {
+            const make = document.getElementById('makeSelect').value;
+            const modelSelect = document.getElementById('modelSelect');
+            modelSelect.innerHTML = '<option value="">اختر الموديل</option>';
+            if(brandModels[make]) brandModels[make].forEach(m=>{ modelSelect.innerHTML+=`<option value="${m}">${m}</option>`; });
+            modelSelect.disabled = !brandModels[make];
+        }
+
+        function searchByVIN() { if(currentVINData) performSearch(); else alert('أدخل رقم هيكل صحيح'); }
+        function searchByMake() { performSearch(); }
+        function searchByPart() { performSearch(); }
+        function searchByCategory() { if(selectedCategory) performSearch(); else alert('اختر فئة'); }
+        function selectCategory(el, cat) { document.querySelectorAll('.category-item').forEach(c=>c.classList.remove('active')); el.classList.add('active'); selectedCategory=cat; }
+
+        function performSearch() {
+            document.querySelectorAll('.search-form').forEach(el=>el.classList.remove('active'));
+            document.getElementById('loading').classList.add('active');
+            setTimeout(()=>{
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('resultsList').innerHTML = sampleParts.map(p => `
+                    <div class="product-card">
+                        <img src="${p.image}" class="product-image">
+                        <div class="product-details">
+                            <div class="product-title">${p.name}</div>
+                            <div class="product-code">${p.code}</div>
+                            <div class="product-price">${p.price} ر.س</div>
+                            <div class="product-location">📍 ${p.location}</div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">➕ أضف للسلة</button>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('resultsNumber').textContent = sampleParts.length;
+                document.getElementById('results').classList.add('active');
+            }, 800);
+        }
+
+        function addToCart(id) {
+            const part = sampleParts.find(p=>p.id===id);
+            const existing = cart.find(i=>i.id===id);
+            if(existing) existing.quantity++;
+            else cart.push({...part, quantity:1});
+            updateCartUI();
+            openCart();
+        }
+
+        function updateCartUI() {
+            const total = cart.reduce((s,i)=>s+(i.price*i.quantity),0);
+            const count = cart.reduce((s,i)=>s+i.quantity,0);
+            document.getElementById('cartCount').style.display = count?'flex':'none';
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartTotal').textContent = total+' ر.س';
+            document.getElementById('cartFooter').style.display = count?'block':'none';
+            document.getElementById('cartItems').innerHTML = cart.length?cart.map(i=>`
+                <div class="cart-item">
+                    <img src="${i.image}" class="cart-item-image">
+                    <div><div>${i.name}</div><div>${i.price} ر.س × ${i.quantity}</div></div>
+                    <button onclick="removeFromCart(${i.id})" style="margin-right:auto;background:none;border:none;color:red;">حذف</button>
+                </div>
+            `).join(''):'<div class="cart-empty" style="text-align:center;padding:40px">السلة فارغة</div>';
+        }
+
+        function removeFromCart(id) { cart = cart.filter(i=>i.id!==id); updateCartUI(); }
+        function openCart() { document.getElementById('cartModal').classList.add('active'); }
+        function closeCart(e) { if(!e||e.target===document.getElementById('cartModal')) document.getElementById('cartModal').classList.remove('active'); }
+        function openAuth() { document.getElementById('authModal').classList.add('active'); }
+        function closeAuth(e) { if(!e||e.target===document.getElementById('authModal')) document.getElementById('authModal').classList.remove('active'); }
+        function switchTab(tab) { document.getElementById('loginForm').style.display = tab==='login'?'block':'none'; document.getElementById('registerForm').style.display = tab==='register'?'block':'none'; document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active')); event.target.classList.add('active'); }
+        function toggleTheme() { document.body.classList.toggle('dark-theme'); }
+        function globalSearch() { performSearch(); }
+
+        showHome();
+    </script>
 </body>
 </html>
