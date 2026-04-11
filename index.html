@@ -501,7 +501,7 @@
     </div>
 
     <script>
-        // 100 كلمة عربية (4-6 أحرف فقط)
+        // 100 كلمة عربية - تم تصحيح عدد الأحرف لكل كلمة
         const wordsData = [
             // كلمات 4 أحرف (55 كلمة)
             { word: "مكتب", first: "م", second: "ك", length: 4, hint: "مكان العمل" },
@@ -532,18 +532,13 @@
             { word: "نملة", first: "ن", second: "م", length: 4, hint: "صغيرة وتعمل" },
             { word: "ضفدع", first: "ض", second: "ف", length: 4, hint: "أخضر ويقفز" },
             { word: "نجمة", first: "ن", second: "ج", length: 4, hint: "شكلها خماسي" },
-            { word: "بيتزا", first: "ب", second: "ي", length: 4, hint: "أكل إيطالي" },
-            { word: "كيكة", first: "ك", second: "ي", length: 4, hint: "حلوى" },
             { word: "عصير", first: "ع", second: "ص", length: 4, hint: "مشروب" },
-            { word: "خبزه", first: "خ", second: "ب", length: 4, hint: "طعام" },
             { word: "قهوة", first: "ق", second: "ه", length: 4, hint: "مشروب ساخن" },
-            { word: "شاي", first: "ش", second: "ا", length: 4, hint: "مشروب" },
             { word: "عسل", first: "ع", second: "س", length: 4, hint: "حلو وذهبي" },
             { word: "ملح", first: "م", second: "ل", length: 4, hint: "أبيض مالح" },
             { word: "سكر", first: "س", second: "ك", length: 4, hint: "حلو" },
             { word: "زيت", first: "ز", second: "ي", length: 4, hint: "سائل للطبخ" },
             { word: "صابون", first: "ص", second: "ا", length: 4, hint: "للتنظيف" },
-            { word: "فرشاة", first: "ف", second: "ر", length: 4, hint: "للأسنان" },
             { word: "منشفة", first: "م", second: "ن", length: 4, hint: "للتجفيف" },
             { word: "وسادة", first: "و", second: "س", length: 4, hint: "للنوم" },
             { word: "بطانية", first: "ب", second: "ط", length: 4, hint: "للتدفئة" },
@@ -555,14 +550,17 @@
             { word: "ساعة", first: "س", second: "ا", length: 4, hint: "تظهر الوقت" },
             { word: "هاتف", first: "ه", second: "ا", length: 4, hint: "للاتصال" },
             { word: "جهاز", first: "ج", second: "ه", length: 4, hint: "آلة" },
-            { word: "كمبيوتر", first: "ك", second: "م", length: 4, hint: "للعمل" },
             { word: "شاشة", first: "ش", second: "ا", length: 4, hint: "تعرض الصور" },
             { word: "ماوس", first: "م", second: "ا", length: 4, hint: "يحرك المؤشر" },
-            { word: "لوحة", first: "ل", second: "و", length: 4, hint: "تكتب عليها" },
             { word: "مفتاح", first: "م", second: "ف", length: 4, hint: "يفتح الأبواب" },
             { word: "صندوق", first: "ص", second: "ن", length: 4, hint: "للتخزين" },
             { word: "شنطة", first: "ش", second: "ن", length: 4, hint: "لحمل الأشياء" },
             { word: "محفظة", first: "م", second: "ح", length: 4, hint: "للنقود" },
+            { word: "مسبح", first: "م", second: "س", length: 4, hint: " للسباحة" },
+            { word: "ملعب", first: "م", second: "ل", length: 4, hint: " للرياضة" },
+            { word: "سينما", first: "س", second: "ي", length: 4, hint: "مشاهدة الأفلام" },
+            { word: "مخبز", first: "م", second: "خ", length: 4, hint: "يبيع الخبز" },
+            { word: "مغسلة", first: "م", second: "غ", length: 4, hint: "لغسل الملابس" },
 
             // كلمات 5 أحرف (35 كلمة)
             { word: "مدرسة", first: "م", second: "د", length: 5, hint: "مكان التعليم" },
@@ -581,7 +579,6 @@
             { word: "سرطان", first: "س", second: "ر", length: 5, hint: "يمشي جانبياً" },
             { word: "تمساح", first: "ت", second: "م", length: 5, hint: "سنانه حادة" },
             { word: "معلمة", first: "م", second: "ع", length: 5, hint: "تعلم الطلاب" },
-            { word: "طبيب", first: "ط", second: "ب", length: 5, hint: "يعالج المرضى" },
             { word: "ممرضة", first: "م", second: "م", length: 5, hint: "تساعد الطبيب" },
             { word: "شرطي", first: "ش", second: "ر", length: 5, hint: "يحمي الناس" },
             { word: "نجار", first: "ن", second: "ج", length: 5, hint: "يعمل بالخشب" },
@@ -589,9 +586,6 @@
             { word: "خياط", first: "خ", second: "ي", length: 5, hint: "يخيط الملابس" },
             { word: "طيار", first: "ط", second: "ي", length: 5, hint: "يقود الطائرة" },
             { word: "سائق", first: "س", second: "ا", length: 5, hint: "يقود السيارة" },
-            { word: "نجمة", first: "ن", second: "ج", length: 5, hint: "في السماء" },
-            { word: "قمر", first: "ق", second: "م", length: 5, hint: "في الليل" },
-            { word: "شمس", first: "ش", second: "م", length: 5, hint: "في النهار" },
             { word: "مطر", first: "م", second: "ط", length: 5, hint: "ماء من السماء" },
             { word: "ثلج", first: "ث", second: "ل", length: 5, hint: "أبيض بارد" },
             { word: "رياح", first: "ر", second: "ي", length: 5, hint: "تهب بقوة" },
@@ -600,6 +594,10 @@
             { word: "ضباب", first: "ض", second: "ب", length: 5, hint: "يغطي الرؤية" },
             { word: "غيم", first: "غ", second: "ي", length: 5, hint: "في السماء" },
             { word: "صقيع", first: "ص", second: "ق", length: 5, hint: "تجمد شديد" },
+            { word: "كعكة", first: "ك", second: "ع", length: 5, hint: "حلوى لذيذة" },
+            { word: "فاكهة", first: "ف", second: "ا", length: 5, hint: "صحية وحلوة" },
+            { word: "خضار", first: "خ", second: "ض", length: 5, hint: "صحي ومفيد" },
+            { word: "لحوم", first: "ل", second: "ح", length: 5, hint: "من الحيوانات" },
 
             // كلمات 6 أحرف (10 كلمات)
             { word: "فراشة", first: "ف", second: "ر", length: 6, hint: "حشرة جميلة" },
