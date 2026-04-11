@@ -3,66 +3,78 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لعبة أكمل الكلمة - Word Completion Game</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أكمل الكلمة</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
         }
 
         body {
             font-family: 'Tajawal', 'Amiri', serif;
             background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
             color: #fff;
         }
 
         .game-container {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 40px;
-            max-width: 600px;
+            border-radius: 20px;
+            padding: 15px;
             width: 100%;
+            max-width: 100%;
+            height: 100vh;
+            max-height: 100vh;
+            display: flex;
+            flex-direction: column;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .title {
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-weight: 900;
             background: linear-gradient(45deg, #f39c12, #e74c3c, #9b59b6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 10px;
-            text-shadow: 0 0 30px rgba(243, 156, 18, 0.3);
+            margin-bottom: 5px;
         }
 
         .subtitle {
             color: #a0a0a0;
-            font-size: 1.1rem;
+            font-size: 0.85rem;
         }
 
         .stats-bar {
             display: flex;
             justify-content: space-around;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
             background: rgba(0, 0, 0, 0.2);
-            padding: 15px;
-            border-radius: 15px;
+            padding: 10px;
+            border-radius: 12px;
+            flex-shrink: 0;
         }
 
         .stat {
@@ -70,120 +82,125 @@
         }
 
         .stat-value {
-            font-size: 1.8rem;
+            font-size: 1.4rem;
             font-weight: 700;
             color: #f39c12;
         }
 
         .stat-label {
-            font-size: 0.9rem;
+            font-size: 0.75rem;
             color: #888;
+        }
+
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.3);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #f39c12, #e74c3c);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 3px;
         }
 
         .word-display {
             background: linear-gradient(145deg, rgba(243, 156, 18, 0.1), rgba(231, 76, 60, 0.1));
             border: 2px solid rgba(243, 156, 18, 0.3);
-            border-radius: 20px;
-            padding: 40px;
+            border-radius: 15px;
+            padding: 15px;
             text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .word-display::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(243, 156, 18, 0.1) 0%, transparent 70%);
-            animation: pulse 4s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.8; }
+            margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .hint-text {
-            font-size: 1rem;
+            font-size: 0.85rem;
             color: #a0a0a0;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .letters-box {
             display: flex;
             justify-content: center;
-            gap: 20px;
-            margin-bottom: 20px;
-            position: relative;
-            z-index: 1;
+            gap: 15px;
+            margin-bottom: 10px;
         }
 
         .letter-card {
             background: linear-gradient(145deg, #f39c12, #e67e22);
-            width: 80px;
-            height: 100px;
-            border-radius: 15px;
+            width: 60px;
+            height: 75px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 700;
-            box-shadow: 0 10px 30px rgba(243, 156, 18, 0.4);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .letter-card:nth-child(2) {
-            animation-delay: 0.5s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.4);
         }
 
         .word-length {
             color: #888;
-            font-size: 1rem;
-            position: relative;
-            z-index: 1;
+            font-size: 0.85rem;
         }
 
-        .chances-display {
-            margin-top: 15px;
-            font-size: 1.1rem;
-            position: relative;
-            z-index: 1;
+        .message {
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: none;
+            flex-shrink: 0;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
         }
 
-        .chances-hearts {
+        .message.success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 2px solid #2ecc71;
+            color: #2ecc71;
+            display: flex;
+        }
+
+        .message.error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 2px solid #e74c3c;
             color: #e74c3c;
-            font-size: 1.5rem;
-            letter-spacing: 5px;
+            display: flex;
+        }
+
+        .message.info {
+            background: rgba(52, 152, 219, 0.2);
+            border: 2px solid #3498db;
+            color: #3498db;
+            display: flex;
         }
 
         .input-section {
-            margin-bottom: 20px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
         .word-input {
             width: 100%;
-            padding: 20px;
-            font-size: 1.5rem;
+            padding: 15px;
+            font-size: 1.3rem;
             font-family: 'Tajawal', sans-serif;
             text-align: center;
             background: rgba(255, 255, 255, 0.1);
             border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
+            border-radius: 12px;
             color: #fff;
+            margin-bottom: 10px;
             transition: all 0.3s ease;
         }
 
@@ -191,62 +208,50 @@
             outline: none;
             border-color: #f39c12;
             background: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 20px rgba(243, 156, 18, 0.3);
         }
 
         .word-input::placeholder {
             color: #666;
         }
 
-        .word-input.wrong-attempt {
-            border-color: #e74c3c;
-            animation: shake 0.5s;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
+        .word-input:disabled {
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0.6;
         }
 
         .buttons-row {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 8px;
         }
 
         .btn {
             flex: 1;
-            padding: 15px 20px;
+            padding: 12px 8px;
             border: none;
-            border-radius: 12px;
+            border-radius: 10px;
             font-family: 'Tajawal', sans-serif;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
+            white-space: nowrap;
         }
 
         .btn-primary {
             background: linear-gradient(145deg, #f39c12, #e67e22);
             color: #fff;
-            box-shadow: 0 5px 20px rgba(243, 156, 18, 0.4);
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
         }
 
         .btn-secondary {
             background: rgba(255, 255, 255, 0.1);
             color: #fff;
             border: 2px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
         }
 
         .btn:disabled {
@@ -255,122 +260,118 @@
             transform: none !important;
         }
 
-        .message {
-            text-align: center;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            font-weight: 700;
-            display: none;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .message.success {
-            background: rgba(46, 204, 113, 0.2);
-            border: 2px solid #2ecc71;
-            color: #2ecc71;
-            display: block;
-        }
-
-        .message.error {
-            background: rgba(231, 76, 60, 0.2);
-            border: 2px solid #e74c3c;
-            color: #e74c3c;
-            display: block;
-        }
-
-        .message.info {
-            background: rgba(52, 152, 219, 0.2);
-            border: 2px solid #3498db;
-            color: #3498db;
-            display: block;
-        }
-
-        .message.warning {
-            background: rgba(243, 156, 18, 0.2);
-            border: 2px solid #f39c12;
-            color: #f39c12;
-            display: block;
-        }
-
-        .progress-bar {
-            background: rgba(0, 0, 0, 0.3);
-            height: 10px;
-            border-radius: 5px;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .progress-fill {
-            background: linear-gradient(90deg, #f39c12, #e74c3c);
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             height: 100%;
-            width: 0%;
-            transition: width 0.5s ease;
-            border-radius: 5px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-screen.hide {
+            display: none;
+        }
+
+        .start-content {
+            margin: 20px 0;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .start-content p {
+            margin: 8px 0;
+        }
+
+        .game-content {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .game-content.show {
+            display: flex;
         }
 
         .game-over {
             display: none;
-            text-align: center;
-            padding: 30px;
+            flex-direction: column;
+            height: 100%;
+            padding: 10px;
+            overflow-y: auto;
         }
 
         .game-over.show {
-            display: block;
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
+            display: flex;
         }
 
         .trophy {
-            font-size: 4rem;
-            margin-bottom: 20px;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-align: center;
         }
 
         .final-score {
-            font-size: 3rem;
+            font-size: 2.5rem;
             font-weight: 900;
             background: linear-gradient(45deg, #f39c12, #e74c3c);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 10px;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .performance-text {
+            text-align: center;
+            color: #a0a0a0;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .stats-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-box-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-box-label {
+            font-size: 0.75rem;
+            color: #888;
         }
 
         .word-list {
             background: rgba(0, 0, 0, 0.2);
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 20px;
-            max-height: 300px;
+            border-radius: 12px;
+            padding: 12px;
+            flex: 1;
             overflow-y: auto;
+            margin-bottom: 10px;
         }
 
         .word-list-title {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-size: 1rem;
+            margin-bottom: 10px;
             color: #f39c12;
+            text-align: center;
         }
 
         .word-item {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
+            padding: 6px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
         }
 
         .word-item:last-child {
@@ -381,99 +382,43 @@
             color: #2ecc71;
         }
 
-        .word-item.correct-first {
-            color: #2ecc71;
-            font-weight: bold;
-        }
-
-        .word-item.correct-second {
-            color: #f39c12;
-        }
-
         .word-item.wrong {
             color: #e74c3c;
         }
 
-        .attempt-badge {
-            font-size: 0.8rem;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-right: 5px;
+        @media (max-height: 700px) {
+            .title { font-size: 1.5rem; }
+            .letter-card { width: 50px; height: 65px; font-size: 1.6rem; }
+            .word-input { padding: 12px; font-size: 1.1rem; }
+            .btn { padding: 10px 6px; font-size: 0.8rem; }
+            .stat-value { font-size: 1.2rem; }
+            .message { font-size: 0.85rem; padding: 8px; }
         }
 
-        .badge-first {
-            background: #2ecc71;
-            color: white;
-        }
-
-        .badge-second {
-            background: #f39c12;
-            color: white;
-        }
-
-        .badge-fail {
-            background: #e74c3c;
-            color: white;
-        }
-
-        .start-screen {
-            text-align: center;
-            padding: 40px;
-        }
-
-        .start-screen.hide {
-            display: none;
-        }
-
-        .game-content {
-            display: none;
-        }
-
-        .game-content.show {
-            display: block;
-        }
-
-        .decorative-pattern {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='%23ffffff' fill-opacity='1'/%3E%3C/svg%3E");
-            pointer-events: none;
-            border-radius: 30px;
-        }
-
-        .first-attempt-bonus {
-            color: #2ecc71;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        @media (max-width: 480px) {
-            .title { font-size: 1.8rem; }
-            .letter-card { width: 60px; height: 80px; font-size: 2rem; }
-            .game-container { padding: 25px; }
+        @media (max-height: 600px) {
+            .header { margin-bottom: 8px; }
+            .stats-bar { margin-bottom: 8px; padding: 8px; }
+            .word-display { padding: 12px; margin-bottom: 8px; }
+            .message { margin-bottom: 8px; }
+            .subtitle { font-size: 0.75rem; }
         }
     </style>
 </head>
 <body>
     <div class="game-container">
-        <div class="decorative-pattern"></div>
 
         <div class="start-screen" id="startScreen">
             <div class="header">
                 <h1 class="title">أكمل الكلمة</h1>
-                <p class="subtitle">Word Completion Challenge</p>
+                <p class="subtitle">Word Completion Game</p>
             </div>
-            <div style="margin: 30px 0; font-size: 1.2rem; line-height: 2;">
-                <p>🎯 80 كلمة عربية شائعة</p>
-                <p>🔤 حرفان = كلمة كاملة</p>
-                <p>❤️ محاولتان لكل كلمة</p>
-                <p>⭐ مكافأة المحاولة الأولى: +5 نقاط إضافية</p>
+            <div class="start-content">
+                <p>🎯 80 كلمة عربية</p>
+                <p>🔤 حرفان = كلمة</p>
+                <p>⚡ فرصة واحدة!</p>
+                <p>⭐ اجمع النقاط</p>
             </div>
-            <button class="btn btn-primary" onclick="startGame()" style="font-size: 1.3rem; padding: 20px 40px;">
+            <button class="btn btn-primary" onclick="startGame()" style="width: 200px; font-size: 1.1rem; padding: 15px;">
                 ابدأ اللعب
             </button>
         </div>
@@ -481,7 +426,7 @@
         <div class="game-content" id="gameContent">
             <div class="header">
                 <h1 class="title">أكمل الكلمة</h1>
-                <p class="subtitle">أكمل الكلمة من الحرفين المعطيين</p>
+                <p class="subtitle">أكمل من الحرفين</p>
             </div>
 
             <div class="stats-bar">
@@ -504,30 +449,22 @@
             </div>
 
             <div class="word-display">
-                <div class="hint-text" id="hintText">أكمل الكلمة التي تبدأ بهذين الحرفين:</div>
+                <div class="hint-text" id="hintText">أكمل الكلمة:</div>
                 <div class="letters-box">
                     <div class="letter-card" id="firstLetter">م</div>
                     <div class="letter-card" id="secondLetter">ك</div>
                 </div>
-                <div class="word-length" id="wordLength">عدد الأحرف: 4</div>
-                <div class="chances-display">
-                    المحاولات المتبقية: <span class="chances-hearts" id="chancesHearts">❤️❤️</span>
-                </div>
-                <div class="first-attempt-bonus" id="firstAttemptBonus" style="display: none;">
-                    🌟 المحاولة الأولى: +5 نقاط إضافية!
-                </div>
+                <div class="word-length" id="wordLength">4 أحرف</div>
             </div>
 
             <div class="message" id="message"></div>
 
             <div class="input-section">
-                <div class="input-wrapper">
-                    <input type="text" class="word-input" id="wordInput" placeholder="اكتب الكلمة هنا..." autocomplete="off">
-                </div>
+                <input type="text" class="word-input" id="wordInput" placeholder="اكتب هنا..." autocomplete="off" inputmode="text">
                 <div class="buttons-row">
                     <button class="btn btn-primary" id="checkBtn" onclick="checkAnswer()">تحقق</button>
-                    <button class="btn btn-secondary" id="hintBtn" onclick="showHint()">تلميح (-5 نقاط)</button>
-                    <button class="btn btn-secondary" onclick="skipWord()">تخطى</button>
+                    <button class="btn btn-secondary" id="hintBtn" onclick="showHint()">تلميح</button>
+                    <button class="btn btn-secondary" id="skipBtn" onclick="skipWord()">تخطى</button>
                 </div>
             </div>
         </div>
@@ -535,39 +472,36 @@
         <div class="game-over" id="gameOver">
             <div class="trophy">🏆</div>
             <div class="final-score" id="finalScore">0</div>
-            <p style="font-size: 1.3rem; margin-bottom: 20px;">النقاط النهائية</p>
-            <p id="performanceText" style="margin-bottom: 30px; color: #a0a0a0;"></p>
+            <p class="performance-text" id="performanceText"></p>
 
-            <div style="display: flex; justify-content: space-around; margin-bottom: 20px; flex-wrap: wrap;">
-                <div style="text-align: center; margin: 10px;">
-                    <div style="font-size: 2rem; color: #2ecc71;" id="firstTryCount">0</div>
-                    <div style="font-size: 0.9rem; color: #888;">من أول محاولة</div>
+            <div class="stats-summary">
+                <div class="stat-box">
+                    <div class="stat-box-value" style="color: #2ecc71;" id="correctCount">0</div>
+                    <div class="stat-box-label">صحيحة</div>
                 </div>
-                <div style="text-align: center; margin: 10px;">
-                    <div style="font-size: 2rem; color: #f39c12;" id="secondTryCount">0</div>
-                    <div style="font-size: 0.9rem; color: #888;">من ثاني محاولة</div>
+                <div class="stat-box">
+                    <div class="stat-box-value" style="color: #e74c3c;" id="wrongCount">0</div>
+                    <div class="stat-box-label">خاطئة</div>
                 </div>
-                <div style="text-align: center; margin: 10px;">
-                    <div style="font-size: 2rem; color: #e74c3c;" id="failedCount">0</div>
-                    <div style="font-size: 0.9rem; color: #888;">فشل</div>
+                <div class="stat-box">
+                    <div class="stat-box-value" style="color: #f39c12;" id="skipCount">0</div>
+                    <div class="stat-box-label">متخطاة</div>
                 </div>
             </div>
 
             <div class="word-list">
-                <div class="word-list-title">نتائج الكلمات:</div>
+                <div class="word-list-title">النتائج</div>
                 <div id="wordListContent"></div>
             </div>
 
-            <button class="btn btn-primary" onclick="restartGame()" style="margin-top: 30px; width: 100%;">
+            <button class="btn btn-primary" onclick="restartGame()" style="flex-shrink: 0;">
                 العب مرة أخرى
             </button>
         </div>
     </div>
 
     <script>
-        // 80 Arabic words with first two letters, length, and hints
         const wordsData = [
-            // Original 30 words
             { word: "مكتب", first: "م", second: "ك", length: 4, hint: "مكان العمل" },
             { word: "بيت", first: "ب", second: "ي", length: 3, hint: "المسكن" },
             { word: "شمس", first: "ش", second: "م", length: 3, hint: "تشرق في الصباح" },
@@ -598,8 +532,6 @@
             { word: "تمر", first: "ت", second: "م", length: 3, hint: "فاكهة التمر" },
             { word: "خبز", first: "خ", second: "ب", length: 3, hint: "أساس الغذاء" },
             { word: "حليب", first: "ح", second: "ل", length: 4, hint: "شراب أبيض" },
-
-            // Additional 50 words
             { word: "مستشفى", first: "م", second: "س", length: 6, hint: "مكان المعالجة" },
             { word: "صيدلية", first: "ص", second: "ي", length: 6, hint: "بيع الأدوية" },
             { word: "مطعم", first: "م", second: "ط", length: 4, hint: "مكان الأكل" },
@@ -640,7 +572,6 @@
             { word: "طاووس", first: "ط", second: "ا", length: 5, hint: "ذيل جميل" },
             { word: "بومة", first: "ب", second: "و", length: 4, hint: "تصوّت ليلاً" },
             { word: "غراب", first: "غ", second: "ر", length: 4, hint: "أسود اللون" },
-            { word: "عصفور", first: "ع", second: "ص", length: 5, hint: "طائر صغير" },
             { word: "حمامة", first: "ح", second: "م", length: 5, hint: "رمادية" },
             { word: "صقر", first: "ص", second: "ق", length: 3, hint: "جارح سريع" },
             { word: "نحلة", first: "ن", second: "ح", length: 4, hint: "تجمع عسل" },
@@ -657,31 +588,28 @@
         let currentIndex = 0;
         let score = 0;
         let streak = 0;
-        let hintsUsed = 0;
         let wordsResults = [];
         let currentWordData = null;
-        let attemptsLeft = 2;
-        let currentAttempt = 1;
-        let firstTryCorrect = 0;
-        let secondTryCorrect = 0;
-        let failedWords = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let skipCount = 0;
+        let isWaiting = false;
 
         function startGame() {
             document.getElementById('startScreen').classList.add('hide');
             document.getElementById('gameContent').classList.add('show');
             document.getElementById('gameOver').classList.remove('show');
 
-            // Shuffle words
             wordsData.sort(() => Math.random() - 0.5);
 
             currentIndex = 0;
             score = 0;
             streak = 0;
-            hintsUsed = 0;
             wordsResults = [];
-            firstTryCorrect = 0;
-            secondTryCorrect = 0;
-            failedWords = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            skipCount = 0;
+            isWaiting = false;
 
             loadWord();
         }
@@ -693,29 +621,37 @@
             }
 
             currentWordData = wordsData[currentIndex];
-            attemptsLeft = 2;
-            currentAttempt = 1;
+            isWaiting = false;
 
             document.getElementById('firstLetter').textContent = currentWordData.first;
             document.getElementById('secondLetter').textContent = currentWordData.second;
-            document.getElementById('wordLength').textContent = `عدد الأحرف: ${currentWordData.length}`;
+            document.getElementById('wordLength').textContent = `${currentWordData.length} أحرف`;
             document.getElementById('currentWord').textContent = currentIndex + 1;
             document.getElementById('wordInput').value = '';
-            document.getElementById('wordInput').classList.remove('wrong-attempt');
+            document.getElementById('message').style.display = 'none';
             document.getElementById('message').className = 'message';
-            document.getElementById('hintText').textContent = 'أكمل الكلمة التي تبدأ بهذين الحرفين:';
-            document.getElementById('firstAttemptBonus').style.display = 'none';
-            document.getElementById('checkBtn').disabled = false;
-            document.getElementById('checkBtn').textContent = 'تحقق';
+            document.getElementById('hintText').textContent = 'أكمل الكلمة:';
 
-            updateChancesDisplay();
+            enableControls();
             updateProgress();
-            document.getElementById('wordInput').focus();
+
+            setTimeout(() => {
+                document.getElementById('wordInput').focus();
+            }, 100);
         }
 
-        function updateChancesDisplay() {
-            const hearts = '❤️'.repeat(attemptsLeft) + '🖤'.repeat(2 - attemptsLeft);
-            document.getElementById('chancesHearts').textContent = hearts;
+        function enableControls() {
+            document.getElementById('wordInput').disabled = false;
+            document.getElementById('checkBtn').disabled = false;
+            document.getElementById('hintBtn').disabled = false;
+            document.getElementById('skipBtn').disabled = false;
+        }
+
+        function disableControls() {
+            document.getElementById('wordInput').disabled = true;
+            document.getElementById('checkBtn').disabled = true;
+            document.getElementById('hintBtn').disabled = true;
+            document.getElementById('skipBtn').disabled = true;
         }
 
         function updateProgress() {
@@ -724,152 +660,104 @@
         }
 
         function checkAnswer() {
+            if (isWaiting) return;
+
             const input = document.getElementById('wordInput').value.trim();
-            const messageEl = document.getElementById('message');
-            const inputEl = document.getElementById('wordInput');
 
             if (!input) {
-                showMessage('الرجاء إدخال إجابة', 'error');
+                showMessage('أدخل إجابة', 'error');
                 return;
             }
 
             const normalizedInput = input.replace(/[ًٌٍَُِّْ]/g, '');
             const normalizedWord = currentWordData.word.replace(/[ًٌٍَُِّْ]/g, '');
 
+            isWaiting = true;
+            disableControls();
+
             if (normalizedInput === normalizedWord) {
-                // Correct answer
-                handleCorrectAnswer(input);
-            } else {
-                // Wrong answer
-                handleWrongAnswer(input);
-            }
-        }
+                const points = 10 + (streak * 2);
+                score += points;
+                streak++;
+                correctCount++;
 
-        function handleCorrectAnswer(input) {
-            let points = 10 + (streak * 2);
-            let attemptType = '';
+                wordsResults.push({
+                    word: currentWordData.word,
+                    userAnswer: input,
+                    correct: true,
+                    points: points
+                });
 
-            if (currentAttempt === 1) {
-                // First try bonus
-                points += 5;
-                firstTryCorrect++;
-                attemptType = 'first';
-                showMessage(`✓ ممتاز! إجابة صحيحة من أول محاولة! +${points} نقاط`, 'success');
-            } else {
-                secondTryCorrect++;
-                attemptType = 'second';
-                showMessage(`✓ إجابة صحيحة! +${points} نقاط`, 'success');
-            }
+                showMessage(`✓ صحيح! +${points}`, 'success');
+                updateStats();
 
-            score += points;
-            streak++;
-
-            wordsResults.push({
-                word: currentWordData.word,
-                userAnswer: input,
-                correct: true,
-                points: points,
-                attempt: currentAttempt,
-                attemptType: attemptType
-            });
-
-            updateStats();
-            disableInput();
-
-            setTimeout(() => {
-                currentIndex++;
-                loadWord();
-            }, 2000);
-        }
-
-        function handleWrongAnswer(input) {
-            attemptsLeft--;
-            currentAttempt++;
-
-            const inputEl = document.getElementById('wordInput');
-            inputEl.classList.add('wrong-attempt');
-
-            if (attemptsLeft > 0) {
-                // Still has another chance
-                showMessage(`✗ إجابة خاطئة! لديك محاولة أخرى ❤️`, 'warning');
-                updateChancesDisplay();
-                inputEl.value = '';
-                inputEl.focus();
-
-                // Remove shake class after animation
                 setTimeout(() => {
-                    inputEl.classList.remove('wrong-attempt');
-                }, 500);
+                    currentIndex++;
+                    loadWord();
+                }, 1200);
             } else {
-                // No more chances
                 streak = 0;
-                failedWords++;
+                wrongCount++;
 
                 wordsResults.push({
                     word: currentWordData.word,
                     userAnswer: input,
                     correct: false,
-                    points: 0,
-                    attempt: 2,
-                    attemptType: 'fail'
+                    points: 0
                 });
 
-                showMessage(`✗ انتهت المحاولات! الكلمة الصحيحة: ${currentWordData.word}`, 'error');
+                showMessage(`✗ ${currentWordData.word}`, 'error');
                 updateStats();
-                updateChancesDisplay();
-                disableInput();
 
                 setTimeout(() => {
                     currentIndex++;
                     loadWord();
-                }, 2500);
+                }, 1800);
             }
-        }
-
-        function disableInput() {
-            document.getElementById('checkBtn').disabled = true;
-            document.getElementById('wordInput').disabled = true;
         }
 
         function showHint() {
             if (score >= 5) {
                 score -= 5;
-                hintsUsed++;
                 document.getElementById('hintText').textContent = `تلميح: ${currentWordData.hint}`;
-                showMessage('تم استخدام تلميح (-5 نقاط)', 'info');
+                showMessage('تلميح (-5)', 'info');
                 updateStats();
             } else {
-                showMessage('لا يوجد لديك نقاط كافية للتلميح', 'error');
+                showMessage('لا توجد نقاط كافية', 'error');
             }
         }
 
         function skipWord() {
+            if (isWaiting) return;
+
+            isWaiting = true;
+            disableControls();
+
             streak = 0;
-            failedWords++;
+            skipCount++;
 
             wordsResults.push({
                 word: currentWordData.word,
                 userAnswer: "(تخطي)",
                 correct: false,
                 points: 0,
-                attempt: currentAttempt,
-                attemptType: 'skip'
+                skipped: true
             });
 
-            showMessage(`تم التخطي. الكلمة كانت: ${currentWordData.word}`, 'info');
+            showMessage(`تخطي: ${currentWordData.word}`, 'info');
             updateStats();
-            disableInput();
 
             setTimeout(() => {
                 currentIndex++;
                 loadWord();
-            }, 2000);
+            }, 1500);
         }
 
         function showMessage(text, type) {
             const messageEl = document.getElementById('message');
             messageEl.textContent = text;
             messageEl.className = `message ${type}`;
+            messageEl.style.display = 'flex';
         }
 
         function updateStats() {
@@ -882,54 +770,33 @@
             document.getElementById('gameOver').classList.add('show');
             document.getElementById('finalScore').textContent = score;
 
-            // Update counters
-            document.getElementById('firstTryCount').textContent = firstTryCorrect;
-            document.getElementById('secondTryCount').textContent = secondTryCorrect;
-            document.getElementById('failedCount').textContent = failedWords;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = wrongCount;
+            document.getElementById('skipCount').textContent = skipCount;
 
-            // Performance text
-            const maxScore = wordsData.length * 15; // 10 base + 5 first try bonus
+            const maxScore = wordsData.length * 10;
             const percentage = (score / maxScore) * 100;
             let performance = '';
 
-            if (percentage >= 80) performance = 'ممتاز! 🌟 أداء رائع جداً';
+            if (percentage >= 80) performance = 'ممتاز! 🌟';
             else if (percentage >= 60) performance = 'جيد جداً! 👏';
-            else if (percentage >= 40) performance = 'جيد! 💪 واصل التحسن';
-            else performance = 'حاول مرة أخرى! 📚';
+            else if (percentage >= 40) performance = 'جيد! 💪';
+            else performance = 'حاول مجدداً! 📚';
 
             document.getElementById('performanceText').textContent = performance;
 
-            // Build word list
             const wordListContent = document.getElementById('wordListContent');
             wordListContent.innerHTML = '';
 
             wordsResults.forEach((result, index) => {
                 const div = document.createElement('div');
-                let badgeClass = '';
-                let badgeText = '';
-                let itemClass = '';
+                div.className = `word-item ${result.correct ? 'correct' : 'wrong'}`;
 
-                if (result.attemptType === 'first') {
-                    badgeClass = 'badge-first';
-                    badgeText = 'أولى';
-                    itemClass = 'correct-first';
-                } else if (result.attemptType === 'second') {
-                    badgeClass = 'badge-second';
-                    badgeText = 'ثانية';
-                    itemClass = 'correct-second';
-                } else {
-                    badgeClass = 'badge-fail';
-                    badgeText = result.attemptType === 'skip' ? 'تخطي' : 'فشل';
-                    itemClass = 'wrong';
-                }
+                let statusText = result.correct ? '✓' : (result.skipped ? '⏭️' : `✗ ${result.userAnswer}`);
 
-                div.className = `word-item ${itemClass}`;
                 div.innerHTML = `
                     <span>${index + 1}. ${result.word}</span>
-                    <span>
-                        <span class="attempt-badge ${badgeClass}">${badgeText}</span>
-                        ${!result.correct ? `(${result.userAnswer})` : ''}
-                    </span>
+                    <span>${statusText}</span>
                 `;
                 wordListContent.appendChild(div);
             });
@@ -937,16 +804,24 @@
 
         function restartGame() {
             document.getElementById('gameOver').classList.remove('show');
-            document.getElementById('wordInput').disabled = false;
             startGame();
         }
 
-        // Enter key support
         document.getElementById('wordInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter' && !document.getElementById('checkBtn').disabled) {
+            if (e.key === 'Enter' && !isWaiting) {
                 checkAnswer();
             }
         });
+
+        // Prevent zoom on double tap
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
     </script>
 </body>
 </html>
